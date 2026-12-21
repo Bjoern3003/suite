@@ -1,0 +1,27 @@
+{
+  "comment": "Topologie im Bereich 14: Router 14.0.0, Linienkoppler 14.1.0, 14.2.0 und 14.3.0 mit geladener Filtertabelle, Linie 14.3 in zwei Segmente geteilt (Segmentkoppler 14.3.64), Geräte mit und ohne Adresse.",
+  "format": "openknx-virtual",
+  "formatVersion": 1,
+  "name": "Topologie Bereich 14",
+  "area": 14,
+  "lines": [
+    { "id": "14.1" },
+    { "id": "14.2" },
+    { "id": "14.3", "segments": 2 }
+  ],
+  "couplers": [
+    { "id": "router", "kind": "ipRouter", "mask": "091A", "style": "new", "ia": "14.0.0", "serial": "00FA091A0001", "tunnels": ["14.0.241", "14.0.242"], "endpoint": { "port": 0, "name": "OpenKNX Virtual Router 14.0.0" } },
+    { "id": "lk1", "kind": "line", "mask": "0912", "style": "new", "ia": "14.1.0", "serial": "00FA09120001", "preload": "loaded", "gas": ["1/0/1", "1/0/2", "2/0/3"] },
+    { "id": "lk2", "kind": "line", "mask": "0911", "ia": "14.2.0", "serial": "00FA09110001", "preload": "loaded", "gas": ["1/0/1"] },
+    { "id": "lk3", "kind": "line", "mask": "2920", "ia": "14.3.0", "serial": "00FA29200001" },
+    { "id": "seg3", "kind": "segment", "mask": "0912", "ia": "14.3.64", "serial": "00FA09120002", "segments": [0, 1] }
+  ],
+  "devices": [
+    { "id": "bcu1", "line": "14.1", "mask": "0012", "serial": "00FA00120001", "ia": "14.1.1" },
+    { "id": "bcu2", "line": "14.1", "mask": "0021", "serial": "00FA00210001", "ia": "14.1.2" },
+    { "id": "neu1", "line": "14.1", "mask": "07B0", "serial": "00FA07B00001" },
+    { "id": "sysb", "line": "14.2", "mask": "07B0", "serial": "00FA07B00002", "ia": "14.2.5" },
+    { "id": "bim", "line": "14.3", "segment": 0, "mask": "0705", "serial": "00FA07050001", "ia": "14.3.1" },
+    { "id": "bcu1b", "line": "14.3", "segment": 1, "mask": "0012", "serial": "00FA00120002", "ia": "14.3.2" }
+  ]
+}

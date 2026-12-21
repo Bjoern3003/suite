@@ -1,0 +1,28 @@
+.help-body { line-height: 1.45; color: var(--color-text); }
+.help-body h1, .help-body h2, .help-body h3, .help-body h4, .help-body h5, .help-body h6 { margin: 12px 0 6px; font-size: var(--font-size-m); font-weight: var(--font-weight-semibold); line-height: 1.3; }
+.help-body h1 { font-size: var(--font-size-l); }
+.help-body p, .help-body ul, .help-body ol { margin: 6px 0; }
+.help-body ul, .help-body ol { padding-left: 20px; }
+.help-body code { font-family: var(--font-family-mono); background: var(--color-surface-panel-head); padding: 0 3px; }
+.help-body pre { background: var(--color-surface-panel-head); padding: 8px; overflow: auto; }
+.help-body table { border-collapse: collapse; margin: 6px 0; }
+.help-body th, .help-body td { border: 1px solid var(--color-line); padding: 2px 6px; text-align: left; }
+.help-body blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid var(--color-info-border); background: var(--color-info-bg); }
+.help-body a { color: var(--color-accent); }
+.help-pre { white-space: pre-wrap; font: inherit; }
+
+.help-pane { height: var(--size-help-h); max-height: calc(100% - 80px); flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--color-surface-panel); border-top: var(--size-pane-border) solid var(--color-border); }
+.help-pane-head { display: none; flex: none; align-items: center; gap: 8px; height: 31px; padding: 0 6px 0 10px; background: var(--color-surface-panel); border-bottom: 1px solid var(--color-line); }
+.help-pane-head > .mdi { font-size: var(--size-icon); color: var(--color-accent); }
+.help-pane-title { flex: 1; font-weight: var(--font-weight-semibold); }
+.help-pane-body { flex: 1; overflow: auto; padding: var(--space-help-pad-y) var(--space-help-pad-x) var(--space-help-pad-y); }
+.help-pane-body .help-body { line-height: var(--line-height); }
+.help-pane-body .help-body h1, .help-pane-body .help-body h2, .help-pane-body .help-body h3,
+.help-pane-body .help-body h4, .help-pane-body .help-body h5, .help-pane-body .help-body h6 { margin: 0 0 19px; font-size: var(--font-size-l); font-weight: var(--font-weight-normal); line-height: 21px; }
+.help-pane-body .help-body p, .help-pane-body .help-body ul, .help-pane-body .help-body ol, .help-pane-body .help-body blockquote { margin: 0 0 16px; }
+.help-pane-body .props-empty { display: none; }
+.help-pane-body .help-body li > ul, .help-pane-body .help-body li > ol { margin: 0; }
+.help-body li > ul, .help-body li > ol { margin: 0; }
+.help-body blockquote > :first-child { margin-top: 0; }
+.help-body blockquote > :last-child { margin-bottom: 0; }
+.help-body hr { border: 0; border-top: 1px solid var(--color-line); margin: 10px 0; }

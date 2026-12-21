@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de" class="sg-page">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self' data:; connect-src 'self'; style-src 'self' 'sha256-37sxwO7ZNlaGPVBtb7GTuvErV4/TX7s72MEF93O94qY='; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>OpenKNX Editor und Viewer – Musterseite</title>
+  <link rel="icon" type="image/svg+xml" href="../editor/web/icons/tool-favicon.svg">
+  <link rel="stylesheet" href="../shared/assets/vendor/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="../shared/design/openknx.css">
+  <link rel="stylesheet" href="styleguide.css">
+</head>
+<body>
+  <template id="sg-logo-mono"><img src="../shared/assets/logo-mono.svg" alt="" aria-hidden="true"></template>
+  <template id="sg-logo-img"><img class="shell-logo-img" src="../editor/web/icons/tool-logo.svg" alt="" aria-hidden="true"></template>
+  <div id="sg-top" class="sg-top">
+    <header id="sg-title" class="shell-title">
+      <div class="shell-logo shell-logo--img"><span id="sg-logo-box" class="shell-logo-box"></span><span class="shell-logo-text"><strong><span class="shell-logo-line1">OpenKNX</span> <span class="shell-logo-line2">Designsystem</span></strong></span></div>
+      <nav id="sg-tabs" class="shell-tabs" role="tablist" aria-label="Gruppen der Musterseite"></nav>
+    </header>
+    <div id="sg-bereiche" class="cat-top" hidden>
+      <div id="sg-knoepfe" class="cat-toolbar" role="toolbar" aria-label="Bereiche der Gruppe"></div>
+    </div>
+  </div>
+  <aside id="sg-nav" class="cat-tree-pane view-nav sg-nav" aria-label="Abschnitte" hidden></aside>
+  <main id="sg-main" class="sg-main"></main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

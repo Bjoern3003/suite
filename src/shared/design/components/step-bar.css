@@ -1,0 +1,10 @@
+.stepbar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line); }
+.stepbar-step { flex: none; display: flex; align-items: center; gap: 6px; color: var(--color-text-muted); }
+.stepbar-step .mdi { font-size: var(--size-icon); line-height: var(--line-height); }
+.stepbar-step.is-done { color: var(--color-text); }
+.stepbar-step.is-done .mdi { color: var(--color-openknx-green); }
+.stepbar-step.is-active { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.stepbar-step.is-active .mdi { color: var(--color-accent); }
+.stepbar-step.is-error .mdi { color: var(--color-error-border); }
+.stepbar-link { flex: 1; min-width: 12px; height: 1px; background: var(--color-line); }
+.stepbar-link.is-done { background: var(--color-openknx-green); }

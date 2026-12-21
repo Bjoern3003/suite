@@ -1,0 +1,31 @@
+{
+  "name": "openknx-suite",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/shared/start-suite.mjs start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "EUPL-1.2",
+  "description": "OpenKNX Suite – Editor, Viewer, Virtual, Devices",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "express": "^5.3.0",
+    "multer": "^2.4.0",
+    "pako": "3.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "buffer": "^6.0.3",
+    "electron-updater": "6.8.11",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "optionalDependencies": {
+    "node-hid": "3.5.0"
+  }
+}

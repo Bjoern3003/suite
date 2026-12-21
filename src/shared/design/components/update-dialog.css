@@ -1,0 +1,16 @@
+.update-dialog .update-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0 0 12px; }
+.update-dialog .update-facts dt { color: var(--color-text-muted); }
+.update-dialog .update-facts dd { margin: 0; }
+.update-dialog .update-since { margin: 0 0 12px; color: var(--color-text-muted); }
+.update-dialog .update-text { margin: 0 0 12px; }
+.update-dialog .update-text.is-muted { color: var(--color-text-muted); }
+.update-dialog .update-link { display: inline-flex; align-items: center; gap: 4px; color: var(--color-accent); text-decoration: none; }
+.update-dialog .update-link:hover { text-decoration: underline; }
+.update-dialog .update-link .mdi { font-size: 14px; line-height: 14px; }
+.update-dialog .update-progress { height: 6px; margin: 4px 0 12px; border-radius: 3px; background: var(--color-border); overflow: hidden; }
+.update-dialog .update-progress-bar { display: block; height: 100%; width: 0; background: var(--color-openknx-green); }
+.update-dialog .update-error { display: flex; align-items: flex-start; gap: 6px; color: var(--color-warning-border); }
+.update-dialog .update-error .mdi { flex: none; font-size: 16px; line-height: 18px; }
+.update-dialog .update-cmd { display: flex; align-items: center; gap: var(--size-toolbar-gap); margin: 0 0 12px; }
+.update-dialog .update-cmd code { flex: 1; min-width: 0; padding: 2px 6px; border: 1px solid var(--color-border); background: var(--color-surface); font-family: monospace; overflow-wrap: anywhere; user-select: all; }
+.update-dialog .update-cmd .msg-btn { flex: none; min-width: 0; width: var(--size-text-h); padding: 0; display: inline-flex; align-items: center; justify-content: center; }

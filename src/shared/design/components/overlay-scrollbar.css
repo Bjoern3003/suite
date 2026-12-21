@@ -1,0 +1,27 @@
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+.os-layer { position: fixed; inset: 0; z-index: var(--z-overlay-scrollbar); pointer-events: none; }
+.os-layer--base { z-index: var(--z-overlay-scrollbar-base); }
+.os-field { position: absolute; pointer-events: none; opacity: 0; transition: opacity var(--duration-overlay-scrollbar) ease; }
+.os-field.is-visible { opacity: 1; }
+.os-bar { position: absolute; pointer-events: none; }
+.os-field.is-visible .os-bar { pointer-events: auto; }
+.os-bar[hidden] { display: none; }
+.os-bar--v { right: var(--space-overlay-scrollbar-inset); top: 0; bottom: 0; width: var(--size-overlay-scrollbar-grab); }
+.os-bar--h { left: 0; bottom: var(--space-overlay-scrollbar-inset); right: 0; height: var(--size-overlay-scrollbar-grab); }
+.os-bar--v.has-corner { bottom: calc(var(--size-overlay-scrollbar-grab) + var(--space-overlay-scrollbar-inset)); }
+.os-bar--h.has-corner { right: calc(var(--size-overlay-scrollbar-grab) + var(--space-overlay-scrollbar-inset)); }
+.os-thumb { position: absolute; }
+.os-bar--v .os-thumb { left: 0; right: 0; top: 0; }
+.os-bar--h .os-thumb { top: 0; bottom: 0; left: 0; }
+.os-thumb::before { content: ""; position: absolute; border-radius: var(--size-overlay-scrollbar-hot); background: var(--color-overlay-scrollbar);
+  transition: background-color 120ms ease, width 120ms ease, height 120ms ease, right 120ms ease, bottom 120ms ease; }
+.os-bar--v .os-thumb::before { right: var(--space-overlay-scrollbar-edge); top: 0; bottom: 0; width: var(--size-overlay-scrollbar); }
+.os-bar--h .os-thumb::before { bottom: var(--space-overlay-scrollbar-edge); left: 0; right: 0; height: var(--size-overlay-scrollbar); }
+.os-bar--v .os-thumb.is-hot::before { width: var(--size-overlay-scrollbar-hot); right: calc(var(--space-overlay-scrollbar-edge) - (var(--size-overlay-scrollbar-hot) - var(--size-overlay-scrollbar)) / 2); }
+.os-bar--h .os-thumb.is-hot::before { height: var(--size-overlay-scrollbar-hot); bottom: calc(var(--space-overlay-scrollbar-edge) - (var(--size-overlay-scrollbar-hot) - var(--size-overlay-scrollbar)) / 2); }
+.os-field.is-left .os-bar--v { right: auto; left: var(--space-overlay-scrollbar-inset); }
+.os-field.is-left .os-bar--v .os-thumb::before { right: auto; left: var(--space-overlay-scrollbar-edge); }
+.os-field.is-left .os-bar--v .os-thumb.is-hot::before { right: auto; left: calc(var(--space-overlay-scrollbar-edge) - (var(--size-overlay-scrollbar-hot) - var(--size-overlay-scrollbar)) / 2); }
+.os-thumb.is-hot::before { background: var(--color-overlay-scrollbar-hot); }

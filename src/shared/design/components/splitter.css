@@ -1,0 +1,7 @@
+.splitter { flex: none; position: relative; z-index: 5; touch-action: none; }
+.splitter--right, .splitter--left { width: var(--size-splitter); margin: 0 -2px 0 -3px; cursor: col-resize; }
+.splitter--top { height: var(--size-splitter); margin: -2px 0 -3px; cursor: row-resize; }
+[hidden] + .splitter--right, .splitter:has(+ [hidden]) { display: none; }
+body.is-splitting { user-select: none; }
+body.is-splitting-x, body.is-splitting-x * { cursor: col-resize !important; }
+body.is-splitting-y, body.is-splitting-y * { cursor: row-resize !important; }

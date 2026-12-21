@@ -1,0 +1,11 @@
+.content:has(> .ch-view) { background: var(--color-surface-raised); }
+.ch-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; }
+.ch-table thead th.fill { border-right: 0; }
+.ch-table th, .ch-table td { height: var(--size-catalog-row-h); padding: 0 6px; text-align: left; white-space: pre; overflow: hidden; text-overflow: ellipsis; color: var(--color-text-strong); }
+.ch-table mark { background: var(--color-search-hit); color: inherit; padding: 0; }
+.ch-table thead th { height: var(--size-catalog-table-head-h); font-weight: var(--font-weight-semibold); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); background: var(--color-surface-raised); position: sticky; top: 0; }
+.ch-table tbody tr { cursor: default; }
+.ch-table tbody tr:hover td { background: var(--color-row-hover); }
+.ch-table tbody tr.selected td { background: var(--color-row-selected); }
+.ch-icon { display: inline-block; width: var(--size-icon); height: var(--size-icon); line-height: var(--size-icon); margin-right: 4px; vertical-align: -4px; font-size: var(--size-icon); color: var(--color-icon-channel); }
+.ch-table td .ui-icon { margin-right: 4px; vertical-align: -3px; }

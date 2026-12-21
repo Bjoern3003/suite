@@ -1,0 +1,19 @@
+.row-progress { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; vertical-align: top; }
+.row-progress-bar { flex: none; width: var(--size-row-progress-w); height: var(--size-import-bar-h); border: 1px solid var(--color-border); background: var(--color-surface-raised); overflow: hidden; box-sizing: content-box; }
+.row-progress-fill { display: block; width: 0; height: 100%; background: var(--color-accent); }
+.row-progress-icon { flex: none; font-size: var(--size-icon); line-height: var(--line-height); color: var(--color-text-muted); }
+.row-progress-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-progress.is-running .row-progress-icon { color: var(--color-accent); }
+.row-progress.is-ok .row-progress-icon { color: var(--color-openknx-green); }
+.row-progress.is-ok .row-progress-fill { background: var(--color-openknx-green); }
+.row-progress.is-error .row-progress-icon, .row-progress.is-error .row-progress-text { color: var(--color-error-border); }
+.row-progress.is-error .row-progress-fill { background: var(--color-error-border); }
+.row-progress.is-warn .row-progress-icon, .row-progress.is-warn .row-progress-text { color: var(--color-warning-border); }
+.row-progress.is-warn .row-progress-fill { background: var(--color-warning-border); }
+.row-progress.is-waiting .row-progress-text, .row-progress.is-skipped .row-progress-text, .row-progress.is-cancelled .row-progress-text { color: var(--color-text-muted); }
+.col-table.is-pick .lead, .col-table.is-pick thead th.lead { width: var(--size-pick-lead-w); min-width: var(--size-pick-lead-w); max-width: var(--size-pick-lead-w); }
+.col-table.is-pick td.lead { padding-top: 3px; }
+.col-table.is-pick .pick-box { display: flex; align-items: center; gap: 4px; }
+.col-table.is-pick thead th.lead .pick-box { height: 100%; align-items: center; }
+.col-table.is-pick .pick-box .ui-checkbox { flex: none; }
+.col-table.is-pick td.lead .pick-box .mdi { margin-left: 0; }

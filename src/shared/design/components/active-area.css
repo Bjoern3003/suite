@@ -1,0 +1,54 @@
+
+.is-last-region--static { position: relative; }
+.is-last-region::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 4; pointer-events: none; background: var(--color-accent);
+}
+
+.cat-body > .is-last-region::after { content: none; }
+:has(> .cat-body > .cat-tree-pane.is-last-region) > .cat-top > .cat-pane-head,
+:has(> .cat-body > .cat-main.is-last-region) > .cat-top > :is(.cat-toolbar, .split-tabs) { position: relative; }
+:has(> .cat-body > .cat-tree-pane.is-last-region) > .cat-top > .cat-pane-head::after,
+:has(> .cat-body > .cat-main.is-last-region) > .cat-top > :is(.cat-toolbar, .split-tabs)::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 4; pointer-events: none; background: var(--color-accent);
+}
+
+.project-window.is-split .project-pane:not(.is-active) :is(tr.selected:not(.is-link-target, .is-link-target tr) td, .topology-row.is-selected:not(.is-link-target), .cat-tree-item.selected),
+.device:not(.project-pane .device):has(> .split-pane:not([hidden])) > .device-tabs.is-inactive-area ~ .workspace :is(tr.selected:not(.is-link-target, .is-link-target tr) td, .topology-row.is-selected:not(.is-link-target)),
+.split-pane:not(.project-pane .split-pane):has(.split-tabs.is-inactive-area) :is(tr.selected:not(.is-link-target, .is-link-target tr) td, .topology-row.is-selected:not(.is-link-target)),
+.diag-splitview-main:has(> .view-frame > .cat-top > .split-tabs.is-inactive-area) tr.selected:not(.is-link-target, .is-link-target tr) td,
+.cat-body:has(> .cat-main.is-last-region) > .cat-tree-pane .cat-tree-item.selected { background: var(--color-surface-panel); color: var(--color-text); }
+
+.splitter:not(.project-window > .splitter, .workspace > .splitter, .split-main > .splitter, .logic-body > .splitter)::before { content: ''; position: absolute; pointer-events: none; }
+.splitter--right:not(.project-window > .splitter, .workspace > .splitter, .split-main > .splitter, .logic-body > .splitter) { margin: 0 0 0 -2px; }
+.splitter--left:not(.project-window > .splitter, .workspace > .splitter, .split-main > .splitter, .logic-body > .splitter) { margin: 0 -2px 0 0; }
+.splitter--top:not(.project-window > .splitter, .workspace > .splitter, .split-main > .splitter, .logic-body > .splitter) { margin: 0 0 -2px; }
+.splitter--right:not(.project-window > .splitter)::before { top: 0; bottom: 0; left: 1px; width: 4px;
+  background: linear-gradient(to right, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, var(--color-border) 3px); }
+.splitter--left:not(.project-window > .splitter)::before { top: 0; bottom: 0; left: 0; width: 4px;
+  background: linear-gradient(to right, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, var(--color-border) 3px); }
+.splitter--top:not(.project-window > .splitter)::before { left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(to bottom, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, var(--color-border) 3px); }
+.splitter--top:not(.project-window > .splitter, :is(.device-main, .split-content) > .splitter) + :is(.split-pane, .help-pane) { border-top-width: 1px; padding-top: 2px; }
+.splitter--left:not(.project-window > .splitter) + .split-pane.is-vertical { border-left-width: 1px; padding-left: 2px; }
+.splitter--left:has(+ .props):not(.project-window > .splitter)::before { background: linear-gradient(to right, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, transparent 3px); }
+:is(.device-main, .split-content) > .splitter.splitter--top:not(.project-window > .splitter) { margin: -2px 0 -3px; }
+:is(.device-main, .split-content) > .splitter.splitter--top:not(.project-window > .splitter)::before { top: 2px; height: 3px; background: var(--color-line); }
+
+.sidebar .tree { margin-right: 0; }
+.sidebar :is(.tree-node--top, .tree-node--top > .tree-children, .tree-item) { box-shadow: none; }
+.sidebar { position: relative; anchor-scope: --page-sel;
+  overflow-y: clip; }
+.sidebar .tree-item.selected { anchor-name: --page-sel; }
+.sidebar::after {
+  content: ''; position: absolute; position-anchor: --page-sel; position-visibility: anchors-visible; pointer-events: none;
+  right: -3px; width: 3px; top: anchor(top); bottom: calc(anchor(bottom) + 1px); background: var(--color-surface);
+}
+
+.cat-top > .cat-pane-head { border-right-color: var(--color-border); box-shadow: 1px 0 0 var(--color-splitter-mid), 2px 0 0 var(--color-splitter-mid), 3px 0 0 var(--color-border); }
+
+.project-window > .splitter--top { height: 4px; border: 0;
+  background: linear-gradient(to bottom, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, var(--color-border) 3px); }
+.project-window > .splitter--left { width: 4px; border: 0;
+  background: linear-gradient(to right, var(--color-border) 1px, var(--color-splitter-mid) 1px 3px, var(--color-border) 3px); }
+.project-window > .splitter--top::after { inset: -1px 0; width: auto; height: auto; margin: 0; background: transparent; }
+.project-window > .splitter--left::after { inset: 0 -1px; width: auto; height: auto; margin: 0; background: transparent; }

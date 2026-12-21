@@ -1,0 +1,91 @@
+{
+  "name": "openknx-virtual-desktop",
+  "private": true,
+  "description": "Desktop-Programm von OpenKNX Virtual (Electron) – Build: npm run build:virtual:desktop im Haupt-Projekt, siehe docs/virtual/entwicklung.md. Die Werkzeuge (electron, electron-builder) liegen in scripts/shared/electron (src/shared/desktop-kit/tools.mjs).",
+  "license": "EUPL-1.2",
+  "build": {
+    "toolsets": { "appimage": "1.0.3" },
+    "appId": "org.openknx.virtual",
+    "productName": "OpenKNX Virtual",
+    "electronVersion": "45.8.2",
+    "directories": {
+      "app": "app",
+      "buildResources": "resources",
+      "output": "../../../build/tmp/virtual-desktop"
+    },
+    "asar": true,
+    "files": [
+      "package.json",
+      "main.mjs",
+      "icon.png",
+      "preload.cjs",
+      "THIRD-PARTY-LICENSES.txt"
+    ],
+    "extraResources": [
+      {
+        "from": "payload/web",
+        "to": "web"
+      },
+      {
+        "from": "payload/products",
+        "to": "products"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "portable": {
+      "unpackDirName": true,
+      "artifactName": "OpenKNX-Virtual-${env.OPENKNX_BUILD}-portable.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Virtual-${env.OPENKNX_BUILD}-mac-${arch}.zip",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.png",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Zugriff auf das lokale Netzwerk, um OpenKNX-Geräte und KNXnet/IP-Schnittstellen zu finden. / Access to the local network to find OpenKNX devices and KNXnet/IP interfaces."
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Virtual-${env.OPENKNX_BUILD}-linux-${arch}.AppImage",
+      "executableName": "openknx-virtual",
+      "syncDesktopName": true,
+      "category": "Development",
+      "icon": "resources/icon.png"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.ui-updown.ui-address { width: 64px; flex: none; align-items: stretch; }
+.ui-updown.ui-address .ui-input.ui-number { flex: 0 0 auto; padding: 0; text-align: left; color: var(--color-text); }
+.ui-address-fixed { flex: none; display: flex; align-items: center; color: var(--color-text-muted); cursor: text; white-space: pre; }
+.ui-updown.ui-address.has-prefix .ui-address-fixed { margin-left: auto; }
+.ui-updown.ui-address.has-prefix .ui-input.ui-number { margin-right: auto; }
+.ui-updown.ui-address.has-suffix .ui-input.ui-number { margin-left: auto; }
+.ui-updown.ui-address.has-suffix .ui-address-fixed { margin-right: auto; }
+.ui-updown.ui-address.is-measured .ui-address-fixed, .ui-updown.ui-address.is-measured .ui-input.ui-number { margin-right: 0; }
+.ui-updown.ui-address.is-measured .ui-address-fixed.is-suffix { flex: none; }
+.ui-updown.ui-address.is-measured .ui-updown-btns { margin-left: auto; }

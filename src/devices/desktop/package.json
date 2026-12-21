@@ -1,0 +1,100 @@
+{
+  "name": "openknx-devices-desktop",
+  "private": true,
+  "description": "Desktop-Programm von OpenKNX Devices (Electron) – Build: npm run build:devices:desktop im Haupt-Projekt. Die Werkzeuge (electron, electron-builder) liegen in scripts/shared/electron (src/shared/desktop-kit/tools.mjs).",
+  "license": "EUPL-1.2",
+  "build": {
+    "toolsets": { "appimage": "1.0.3" },
+    "appId": "org.openknx.devices",
+    "productName": "OpenKNX Devices",
+    "electronVersion": "45.8.2",
+    "directories": {
+      "app": "app",
+      "buildResources": "resources",
+      "output": "../../../build/tmp/devices-desktop"
+    },
+    "asar": true,
+    "files": [
+      "package.json",
+      "main.mjs",
+      "icon.png",
+      "preload.cjs",
+      "THIRD-PARTY-LICENSES.txt"
+    ],
+    "extraResources": [
+      {
+        "from": "payload/web",
+        "to": "web"
+      },
+      {
+        "from": "payload/serial-reader.cjs",
+        "to": "serial-reader.cjs"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "extraResources": [
+        {
+          "from": "../../../build/kps/kps.exe",
+          "to": "kps.exe"
+        }
+      ]
+    },
+    "portable": {
+      "unpackDirName": true,
+      "artifactName": "OpenKNX-Devices-${env.OPENKNX_BUILD}-portable.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Devices-${env.OPENKNX_BUILD}-mac-${arch}.zip",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.png",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Zugriff auf das lokale Netzwerk, um OpenKNX-Geräte und KNXnet/IP-Schnittstellen zu finden. / Access to the local network to find OpenKNX devices and KNXnet/IP interfaces.",
+        "NSBonjourServices": [
+          "_openknx._tcp"
+        ]
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Devices-${env.OPENKNX_BUILD}-linux-${arch}.AppImage",
+      "executableName": "openknx-devices",
+      "syncDesktopName": true,
+      "category": "Development",
+      "icon": "resources/icon.png"
+    }
+  }
+}

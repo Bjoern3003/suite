@@ -1,0 +1,19 @@
+{
+  "name": "@openknx/devices",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenKNX Devices – Erkennung und Verwaltung der OpenKNX-Geräte (ESP32, RP2040) als Desktop-Programm, ohne externe Abhängigkeiten",
+  "license": "EUPL-1.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "openknx-devices": "bin/openknx-devices.mjs"
+  },
+  "scripts": {
+    "test": "vitest run --root ../.. --project unit --passWithNoTests tests/devices",
+    "lint": "cd ../.. && eslint --cache --cache-location node_modules/.cache/eslint-devices/ src/devices scripts/devices --max-warnings 0",
+    "i18n:check": "node ../../scripts/shared/i18n-check.mjs --roots . --dict i18n/en/devices.js --strict"
+  }
+}

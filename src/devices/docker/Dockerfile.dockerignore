@@ -1,0 +1,13 @@
+*
+!package.json
+!src/shared
+!src/devices
+**/node_modules
+src/devices/desktop/app
+src/devices/desktop/resources
+src/devices/desktop/payload
+**/*.md
+!LICENSES.md
+**/*.log
+**/*.settings.json
+**/*.state.json

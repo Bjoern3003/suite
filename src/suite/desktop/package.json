@@ -1,0 +1,160 @@
+{
+  "name": "openknx-suite-desktop",
+  "private": true,
+  "description": "Desktop-Programm der OpenKNX Suite (Electron, ARB-55) – nur die Builder-Konfiguration; Build: npm run build:suite:desktop im Haupt-Projekt, siehe docs/shared/aufbau/desktop-kit.md. Die Werkzeuge (electron, electron-builder) liegen in scripts/shared/electron (src/shared/desktop-kit/tools.mjs).",
+  "license": "EUPL-1.2",
+  "build": {
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
+    "appId": "org.openknx.suite",
+    "productName": "OpenKNX Suite",
+    "electronVersion": "45.8.2",
+    "directories": {
+      "app": "app",
+      "buildResources": "resources",
+      "output": "../../../build/tmp/suite-desktop"
+    },
+    "asar": true,
+    "files": [
+      "package.json",
+      "main.mjs",
+      "icon.png",
+      "preload.cjs",
+      "THIRD-PARTY-LICENSES.txt"
+    ],
+    "extraResources": [
+      {
+        "from": "payload/suite",
+        "to": "suite"
+      },
+      {
+        "from": "payload/tools",
+        "to": "tools"
+      },
+      {
+        "from": "payload/calc-child.cjs",
+        "to": "calc-child.cjs"
+      },
+      {
+        "from": "payload/extra",
+        "to": "."
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "payload/native/win32-x64",
+          "to": "native"
+        }
+      ],
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "publish": [
+        {
+          "provider": "generic",
+          "url": "https://github.com/OpenKNX/suite/releases/download/",
+          "channel": "latest",
+          "publishAutoUpdate": false
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "signtoolOptions": {
+        "sign": "./sign-windows.cjs",
+        "signingHashAlgorithms": [
+          "sha256"
+        ]
+      },
+      "signExts": [
+        "!kps.exe"
+      ]
+    },
+    "portable": {
+      "unpackDirName": true,
+      "artifactName": "OpenKNX-Suite-${env.OPENKNX_BUILD}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": "OpenKNX",
+      "include": "../installer.nsh",
+      "shortcutName": "OpenKNX Suite",
+      "uninstallDisplayName": "OpenKNX Suite",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "OpenKNX-Suite-${env.OPENKNX_BUILD}-windows-x64-setup.exe",
+      "differentialPackage": false
+    },
+    "mac": {
+      "extraResources": [
+        {
+          "from": "payload/native/darwin-arm64",
+          "to": "native"
+        }
+      ],
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Suite-${env.OPENKNX_BUILD}-mac-${arch}.zip",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.png",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Zugriff auf das lokale Netzwerk, um OpenKNX-Geräte und KNXnet/IP-Schnittstellen zu finden. / Access to the local network to find OpenKNX devices and KNXnet/IP interfaces."
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Suite-${env.OPENKNX_BUILD}-linux-${arch}.AppImage",
+      "publish": [
+        {
+          "provider": "generic",
+          "url": "https://github.com/OpenKNX/suite/releases/download/",
+          "channel": "latest",
+          "publishAutoUpdate": false
+        }
+      ],
+      "executableName": "openknx-suite",
+      "syncDesktopName": true,
+      "category": "Development",
+      "icon": "resources/icon.png"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenKNX Virtual</title>
+  <link rel="icon" type="image/svg+xml" href="src/virtual/ui/icons/tool-favicon.svg">
+  <style>#ld-splash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#449841;color:#fff;font-family:"Segoe UI",Selawik,"Segoe UI Symbol",Tahoma,Arial,sans-serif;font-size:12px}#ld-splash .ld-logo{width:84px;height:84px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}#ld-splash .ld-logo img{width:64px;height:64px}#ld-splash .ld-err{display:none}#ld-splash.is-error .ld-err{display:block}#ld-splash.is-error .ld-step{display:none}#ld-splash .ld-err svg{width:20px;height:20px;fill:currentColor}#ld-splash .ld-err button svg{width:14px;height:14px}</style>
+  <link rel="stylesheet" href="src/shared/boot/splash.css">
+</head>
+<body aria-busy="true">
+  <div id="ld-splash" data-app="virtual">
+    <div class="ld-logo"><img src="src/shared/assets/logo-mono.svg" alt="" aria-hidden="true"></div>
+    <div class="ld-name"><strong>OpenKNX</strong> <span class="ld-name-tool" data-de="Virtual">Virtual</span></div>
+    <div class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ld-fill"></div></div>
+    <div class="ld-step" aria-live="polite"></div>
+    <div class="ld-err" role="alert"><div><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 13h-2V7h2m0 10h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg><span class="ld-msg"></span></div><div class="ld-detail"></div><button type="button" class="ld-retry"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18a6 6 0 0 1-6-6 6 6 0 0 1 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span class="ld-retry-text"></span></button></div>
+  </div>
+  <script src="src/shared/boot/splash.js"></script>
+  <link rel="stylesheet" href="src/shared/assets/vendor/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="src/shared/design/openknx.css">
+  <link rel="stylesheet" href="src/virtual/ui/virtual.css">
+  <header class="shell-title">
+    <div class="shell-logo shell-logo--img">
+      <span class="shell-logo-box"><img class="shell-logo-img" src="src/virtual/ui/icons/tool-logo.svg" alt="" aria-hidden="true"></span>
+      <span class="shell-logo-text"><strong><span class="shell-logo-line1">OpenKNX</span> <span class="shell-logo-line2">Virtual</span></strong></span>
+    </div>
+    <nav id="shell-tabs" class="shell-tabs" role="tablist"></nav>
+  </header>
+  <div class="shell-body">
+    <div id="views" class="shell-main"></div>
+  </div>
+  <script type="module" src="src/virtual/ui/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.ga-input { display: inline-flex; align-items: center; box-sizing: border-box; height: 40px; padding: 0 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.ga-input-part { box-sizing: content-box; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--color-text); font: inherit; text-align: center; }
+.ga-input.has-drop { padding-right: 0; }
+.ga-input-drop, .ga-input-drop:hover:not(:disabled) { color: var(--color-search-chevron); }
+.ga-input-drop:disabled { color: var(--color-text-disabled); }
+.ga-input-sep { padding: 0 2px; color: var(--color-text); user-select: none; }
+.ga-input:focus-within { border-color: var(--color-accent, var(--color-border)); }
+.ga-input.is-warning { border-color: var(--color-warning-border); background: var(--color-warning-bg); }
+.ga-input.is-invalid { border-color: var(--color-error-border); background: var(--color-error-bg); }
+.ga-input.is-link-target { background: var(--color-link-target); }
+.link-dialog-addr .ga-input { height: auto; padding: 0; border: 0; background: transparent; }
+.ga-input.has-spin { padding-right: 0; }
+.ga-input-spin { align-self: stretch; margin-left: auto; }
+.link-dialog-addr .ga-input.has-spin { flex: 1; align-self: stretch; margin-right: -4px; }

@@ -1,0 +1,11 @@
+{
+  "name": "@openknx/knx-convert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ETS-Projekt- und Produktdateien zwischen den KNX-Schemata 20 bis 23 umschreiben (ETS5 nach ETS6), ohne ETS-Abhängigkeit",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "sideEffects": false,
+  "license": "EUPL-1.2"
+}

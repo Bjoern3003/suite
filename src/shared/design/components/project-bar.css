@@ -1,0 +1,44 @@
+.project-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+.project-crumbs { display: inline-flex; align-items: center; min-width: 0; margin-left: 8px; overflow: hidden; white-space: pre; }
+.project-crumb { display: inline-flex; align-items: center; gap: 9px; height: var(--size-toolbar-btn-h); padding: 0 4px; border: 1px solid transparent; background: transparent; color: var(--color-text-tab); font: inherit; cursor: pointer; }
+.project-crumb:hover { background: var(--color-surface-hover); border-color: var(--color-border-hover); }
+.project-crumb.is-current { font-weight: var(--font-weight-semibold); cursor: default; }
+.project-crumb-icon { flex: none; }
+.project-crumb:not(.is-current) { flex: none; }
+.project-crumb > span:not(.project-crumb-icon):empty { display: none; }
+.project-crumb.is-current.is-measuring { flex: none; max-width: none; }
+.project-crumb.is-current { min-width: 0; max-width: 100%; }
+.project-crumb.is-current > span:not(.project-crumb-icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.project-crumbs:has(.project-crumb-more) .project-crumb.is-current { max-width: calc(100% - 48px); }
+.project-crumb.is-current:hover { background: transparent; border-color: transparent; }
+.project-crumb-icon { font-size: var(--size-icon); line-height: var(--size-icon); color: var(--color-text-muted); }
+.project-crumb-icon.is-tp { color: var(--color-icon-line); }
+.project-crumb-icon.is-rf { color: var(--color-icon-line-rf); }
+.project-crumb-icon.is-ip { color: var(--color-icon-line-ip); }
+.project-crumb-icon.is-folder { color: var(--color-icon-folder); }
+.project-crumb.is-folded, .project-crumb-sep.is-folded { display: none; }
+.project-crumb-more { flex: none; cursor: default; }
+.project-crumb-sep { margin: 0 6px; color: var(--color-text-muted); }
+.project-actions { display: inline-flex; align-items: center; gap: 2px; }
+.project-actions--fixed { flex: none; }
+.tool-menu { z-index: 200; padding: 0; }
+.tool-menu-item { display: flex; align-items: center; gap: 8px; height: var(--size-tool-menu-item-h); padding: 0 12px 0 8px; white-space: nowrap; cursor: default; }
+.tool-menu-item:hover { background: var(--color-surface-hover); }
+.tool-menu-extra { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--size-tool-menu-extra); height: var(--size-tool-menu-extra); margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; color: var(--color-text); font-size: var(--size-icon); }
+.tool-menu-extra:hover { background: var(--color-surface-pressed); }
+.tool-menu-icon { width: var(--size-icon); font-size: var(--size-icon); line-height: var(--size-icon); text-align: center; }
+.tool-menu-item.is-disabled { color: var(--color-text-muted); opacity: .6; }
+.tool-menu-item.is-active { background: var(--color-surface-hover); }
+.tool-menu-check { width: var(--size-icon); font-size: var(--size-icon); line-height: var(--size-icon); text-align: center; }
+.tool-menu-split .tool-menu-item.is-selected { font-weight: var(--font-weight-semibold); }
+.tool-menu-panels .tool-menu-item:hover, .tool-menu-panels .tool-menu-item.is-active { background: var(--color-menu-open); color: var(--color-menu-open-text); }
+.tool-menu-panels .tool-menu-item.is-selected { font-weight: var(--font-weight-semibold); }
+.tool-menu-sep { height: 1px; margin: 3px 0; background: var(--color-border-tab); }
+
+.project-readonly-mark { flex: none; display: inline-flex; align-items: center; gap: var(--size-readonly-mark-gap); height: var(--size-readonly-mark-h); padding: 0 var(--size-readonly-mark-pad);
+  border: 1px solid var(--color-info-border); border-radius: var(--size-readonly-mark-r); background: var(--color-info-bg); color: var(--color-accent); white-space: nowrap; }
+.tool-btn.project-takeover { background: var(--color-surface); border-color: var(--color-accent); color: var(--color-accent); }
+.tool-btn.project-takeover:hover:not(:disabled) { background: var(--color-info-bg); border-color: var(--color-accent); }
+
+.project-bar-program { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.project-bar-program:empty { display: none; }

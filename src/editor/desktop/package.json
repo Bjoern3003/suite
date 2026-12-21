@@ -1,0 +1,103 @@
+{
+  "name": "openknx-editor-desktop",
+  "private": true,
+  "description": "Desktop-Programm des OpenKNX Editor (Electron) – nur die Builder-Konfiguration; Build: npm run build:editor:desktop im Haupt-Projekt, siehe docs/editor/desktop.md. Die Werkzeuge (electron, electron-builder) liegen in scripts/shared/electron (src/shared/desktop-kit/tools.mjs).",
+  "license": "EUPL-1.2",
+  "build": {
+    "toolsets": { "appimage": "1.0.3" },
+    "appId": "org.openknx.editor",
+    "productName": "OpenKNX Editor",
+    "electronVersion": "45.8.2",
+    "directories": {
+      "app": "app",
+      "buildResources": "resources",
+      "output": "../../../build/tmp/editor-desktop"
+    },
+    "asar": true,
+    "files": [
+      "package.json",
+      "main.mjs",
+      "icon.png",
+      "THIRD-PARTY-LICENSES.txt",
+      "public/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "payload/calc-child.cjs",
+        "to": "calc-child.cjs"
+      },
+      {
+        "from": "payload/knxprod-probe-worker.mjs",
+        "to": "knxprod-probe-worker.mjs"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "payload/native/win32-x64",
+          "to": "native"
+        }
+      ],
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "portable": {
+      "unpackDirName": true,
+      "artifactName": "OpenKNX-Editor-${env.OPENKNX_BUILD}-portable.exe"
+    },
+    "mac": {
+      "extraResources": [
+        {
+          "from": "payload/native/darwin-arm64",
+          "to": "native"
+        }
+      ],
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Editor-${env.OPENKNX_BUILD}-mac-${arch}.zip",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.png",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Zugriff auf das lokale Netzwerk, um OpenKNX-Geräte und KNXnet/IP-Schnittstellen zu finden. / Access to the local network to find OpenKNX devices and KNXnet/IP interfaces."
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "OpenKNX-Editor-${env.OPENKNX_BUILD}-linux-${arch}.AppImage",
+      "executableName": "openknx-editor",
+      "syncDesktopName": true,
+      "category": "Development",
+      "icon": "resources/icon.png"
+    }
+  }
+}

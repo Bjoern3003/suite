@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self' data:; connect-src 'self'; style-src 'self' 'sha256-37sxwO7ZNlaGPVBtb7GTuvErV4/TX7s72MEF93O94qY='; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>OpenKNX Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="src/shared/assets/favicon.svg">
+  <style>#ld-splash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#449841;color:#fff;font-family:"Segoe UI",Selawik,"Segoe UI Symbol",Tahoma,Arial,sans-serif;font-size:12px}#ld-splash .ld-logo{width:84px;height:84px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}#ld-splash .ld-logo img{width:64px;height:64px}#ld-splash .ld-err{display:none}#ld-splash.is-error .ld-err{display:block}#ld-splash.is-error .ld-step{display:none}#ld-splash .ld-err svg{width:20px;height:20px;fill:currentColor}#ld-splash .ld-err button svg{width:14px;height:14px}</style>
+  <link rel="stylesheet" href="src/shared/boot/splash.css">
+</head>
+<body aria-busy="true">
+  <div id="ld-splash" data-app="viewer">
+    <div class="ld-logo"><img src="src/shared/assets/logo-mono.svg" alt="" aria-hidden="true"></div>
+    <div class="ld-name"><strong>OpenKNX</strong> Viewer</div>
+    <div class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ld-fill"></div></div>
+    <div class="ld-step" aria-live="polite"></div>
+    <div class="ld-err" role="alert"><div><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 13h-2V7h2m0 10h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg><span class="ld-msg"></span></div><div class="ld-detail"></div><button type="button" class="ld-retry"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18a6 6 0 0 1-6-6 6 6 0 0 1 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span class="ld-retry-text"></span></button></div>
+  </div>
+  <script src="src/shared/boot/splash.js"></script>
+  <link rel="stylesheet" href="src/shared/assets/vendor/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="src/shared/design/openknx.css">
+  <header class="shell-title">
+    <div class="shell-logo shell-logo--img">
+      <span class="shell-logo-box shell-logo-box--badge"><img class="shell-logo-img" src="src/shared/assets/logo-badge-eckig.svg" alt="" aria-hidden="true"></span>
+      <span class="shell-logo-text"><strong>OpenKNX Viewer</strong></span>
+    </div>
+    <nav id="shell-tabs" class="shell-tabs" role="tablist"></nav>
+  </header>
+
+  <div class="shell-toolbar">
+    <span id="nav-tools" class="nav-tools">
+      <button type="button" class="nav-btn" id="nav-back" title="Zurück" data-i18n-title disabled><span class="mdi mdi-arrow-left"></span></button>
+      <button type="button" class="nav-btn" id="nav-forward" title="Vor" data-i18n-title disabled><span class="mdi mdi-arrow-right"></span></button>
+    </span>
+    <span id="toolbar-context" class="toolbar-context"></span>
+    <span class="tool-sep"></span>
+    <span id="toolbar-path" class="toolbar-context toolbar-path" hidden></span>
+    <span id="device-tools" class="device-tools" hidden>
+      <span id="device-tools-sep" class="tool-sep" hidden></span>
+      <span id="lang-select" class="tool-select" title="Sprache" data-i18n-title hidden></span>
+      <span id="app-select" class="tool-select" title="Applikation" data-i18n-title hidden></span>
+    </span>
+    <span class="spacer"></span>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <span id="view-tools" class="device-tools view-tools" hidden>
+      <span id="split-tools" class="tool-split has-menu"><button id="split-toggle" class="tool-btn" type="button" data-split-main title="Unten einen zweiten Bereich mit eigenem Reiter zeigen (Kanäle, Kommunikationsobjekte, Parameter, Speicher)" data-i18n-title><span class="mdi mdi-view-agenda-outline"></span><span class="tool-btn-text" data-i18n>Geteilte Ansicht</span></button><button id="split-drop" class="tool-btn tool-btn-drop" type="button" aria-haspopup="menu"><span class="mdi mdi-chevron-down"></span></button></span>
+    </span>
+    <span id="connection-tools" class="connection-tools" hidden></span>
+    <span id="server-status" class="server-status" role="img" hidden></span>
+  </div>
+
+  <div class="shell-body">
+    <div class="shell-main">
+      <section id="catalog" class="catalog" hidden>
+        <div class="cat-top">
+          <div class="cat-pane-head">
+            <span class="mdi mdi-book-open-page-variant-outline"></span>
+            <span class="cat-pane-title" data-i18n>Katalog</span>
+          </div>
+          <div class="cat-toolbar">
+            <label class="tool-btn" title="knxprod-Dateien in den Katalog importieren" data-i18n-title>
+              <span class="mdi mdi-tray-arrow-down"></span><span class="tool-btn-text" data-i18n>Import</span>
+              <input type="file" id="catalog-import" accept=".knxprod,.vd4,.vd5" multiple hidden>
+            </label>
+            <button id="catalog-online" class="tool-btn" type="button" title="Produkte im Online-Katalog der KNX Association suchen und in den Katalog laden" data-i18n-title hidden><span class="mdi mdi-cloud-search-outline"></span><span class="tool-btn-text" data-i18n>Online-Katalog</span></button>
+            <button id="catalog-maker-icons" class="tool-btn" type="button" title="Symbole der Hersteller von der KNX Association laden und im Katalogbaum zeigen" data-i18n-title hidden><span class="mdi mdi-image-sync-outline"></span><span class="tool-btn-text" data-i18n>Herstellericons laden</span></button>
+            <button id="catalog-export" class="tool-btn" type="button" disabled title="Zum Exportieren zuerst Produkte im Katalog markieren" data-i18n-title><span class="mdi mdi-tray-arrow-up"></span><span class="tool-btn-text" data-i18n>Exportieren</span></button>
+            <button id="catalog-open" class="tool-btn" type="button" disabled><span class="mdi mdi-tune-variant"></span><span class="tool-btn-text" data-i18n>Öffnen</span></button>
+            <button id="catalog-delete" class="tool-btn" type="button" disabled><span class="mdi mdi-delete-outline"></span><span class="tool-btn-text" data-i18n>Entfernen</span></button>
+            <button id="catalog-wipe" class="tool-btn" type="button" title="Alle im Browser gespeicherten Daten löschen (Produkte, Einstellungen, Merkzettel)" data-i18n-title hidden><span class="mdi mdi-delete-forever-outline"></span><span class="tool-btn-text" data-i18n>Alle Daten löschen</span></button>
+            <span class="spacer"></span>
+            <div id="catalog-searchbox" class="search-box" data-history="catalog"><input id="catalog-search" type="text" placeholder="Suchen" data-i18n-placeholder autocomplete="off" spellcheck="false"></div>
+          </div>
+        </div>
+        <div class="cat-body">
+          <aside class="cat-tree-pane">
+            <div id="catalog-tree" class="cat-tree" role="tree" data-tooltip-at="mouse"></div>
+          </aside>
+          <section class="cat-main">
+            <div id="catalog-list" class="cat-list"></div>
+            <p id="catalog-empty" class="empty-hint" data-i18n hidden>Der Katalog ist leer.</p>
+          </section>
+        </div>
+        <div class="cat-bottom">
+          <span id="catalog-count" class="catalog-count"></span>
+        </div>
+      </section>
+
+      <div id="device" class="device" hidden>
+        <nav class="device-tabs" role="tablist">
+          <span class="spacer"></span>
+        </nav>
+        <div class="device-titlebar">
+          <div id="device-title" class="device-title nav-text"></div>
+          <span id="param-tools" class="param-tools">
+            <button id="help-toggle" class="tool-btn is-pressed" type="button" data-tool="help" title="Kontexthilfe ein-/ausblenden" data-i18n-title><span class="mdi mdi-help-circle"></span><span class="tool-btn-text" data-i18n>Kontexthilfe</span></button>
+            <button id="hl-toggle" class="tool-btn" type="button" data-tool="highlight" title="Geänderte Parameter, Seiten und Kommunikationsobjekte gelb hervorheben" data-i18n-title><span class="mdi mdi-marker"></span><span class="tool-btn-text" data-i18n>Änderungen hervorheben</span></button>
+            <button id="reset-values" class="tool-btn" type="button" data-tool="reset" title="Alle Parameter auf Standardwerte zurücksetzen" data-i18n-title><span class="mdi mdi-restore"></span><span class="tool-btn-text" data-i18n>Standardwerte</span></button>
+            <button id="recalc-values" class="tool-btn" type="button" data-tool="recalc" title="Alle Berechnungen der Applikation (ParameterCalculations) neu ausführen" data-i18n-title hidden><span class="mdi mdi-calculator-variant"></span><span class="tool-btn-text" data-i18n>Neu berechnen</span></button>
+          </span>
+          <span id="assoc-tools" class="param-tools" hidden></span>
+          <div hidden id="device-searchbox" class="search-box" data-history="device"><input id="device-search" type="text" placeholder="Suchen" data-i18n-placeholder autocomplete="off" spellcheck="false"></div>
+        </div>
+        <main class="workspace">
+          <aside class="sidebar">
+            <div id="tree" class="tree" role="tree" data-tooltip-at="mouse"></div>
+          </aside>
+          <div class="device-main">
+            <section id="content" class="content"></section>
+            <aside id="help-pane" class="help-pane" hidden>
+              <header class="help-pane-head">
+                <span class="mdi mdi-help-circle"></span>
+                <span id="help-pane-title" class="help-pane-title" data-i18n>Kontexthilfe</span>
+                <button id="help-pane-close" class="icon-btn" type="button" title="Kontexthilfe ausblenden" data-i18n-title><span class="mdi mdi-close"></span></button>
+              </header>
+              <div id="help-pane-body" class="help-pane-body"></div>
+            </aside>
+          </div>
+        </main>
+        <section id="split-pane" class="split-pane" hidden></section>
+      </div>
+    </div>
+
+    <div id="props-rail" class="props-rail" hidden><div class="props-rail-row"><button id="props-open" class="props-collapse" type="button" title="Eigenschaften einblenden" data-i18n-title><span class="mdi mdi-chevron-left"></span></button></div><button id="props-rail-props" class="props-rail-item" type="button" title="Eigenschaften" data-i18n-title><span class="mdi mdi-file-document-outline"></span></button><button id="props-rail-ops" class="props-rail-item" type="button" title="Operationen" data-i18n-title hidden><span class="mdi mdi-play-outline"></span></button><button id="props-rail-todos" class="props-rail-item" type="button" title="Aufgaben" data-i18n-title hidden><span class="mdi mdi-clipboard-check-outline"></span></button><button id="props-rail-history" class="props-rail-item" type="button" title="Historie" data-i18n-title><span class="mdi mdi-history"></span></button></div>
+    <aside id="props" class="props">
+      <section class="acc-section" data-section="props" data-open>
+        <header class="props-head acc-head">
+          <button class="acc-toggle" type="button"><span class="mdi mdi-file-document-outline"></span><span class="props-title" data-i18n>Eigenschaften</span></button>
+          <button id="props-close" class="props-collapse" type="button" title="Ausblenden" data-i18n-title><span class="mdi mdi-chevron-right"></span></button>
+        </header>
+        <div class="acc-body">
+          <nav class="props-tabs" role="tablist">
+            <button data-ptab="info" class="active"><span class="mdi mdi-information-outline"></span><span data-i18n>Info</span></button>
+            <button data-ptab="stats"><span class="mdi mdi-chart-box-outline"></span><span data-i18n>Statistik</span></button>
+          </nav>
+          <div id="props-body" class="props-body"></div>
+        </div>
+      </section>
+      <section class="acc-section" data-section="ops" hidden>
+        <header class="props-head acc-head">
+          <button class="acc-toggle" type="button"><span class="mdi mdi-play-outline"></span><span class="props-title" data-i18n>Operationen</span><span id="props-ops-badges" class="ops-badges"></span></button>
+        </header>
+        <div id="props-ops" class="acc-body"></div>
+      </section>
+      <section class="acc-section" data-section="todos" hidden>
+        <header class="props-head acc-head">
+          <button class="acc-toggle" type="button"><span class="mdi mdi-clipboard-check-outline"></span><span class="props-title" data-i18n>Aufgaben</span><span id="props-todos-count" class="tab-badge"></span></button>
+          <span class="head-tools"><button id="props-todos-add" class="tool-btn icon-only" type="button" title="Aufgabe hinzufügen" data-i18n-title><span class="mdi mdi-plus"></span></button></span>
+        </header>
+        <div id="props-todos" class="acc-body"></div>
+      </section>
+      <section class="acc-section" data-section="history">
+        <header class="props-head acc-head">
+          <button class="acc-toggle" type="button"><span class="mdi mdi-history"></span><span class="props-title" data-i18n>Historie</span></button>
+          <span class="head-tools"><button id="props-history-undo" class="tool-btn icon-only" type="button" title="Rückgängig" aria-label="Rückgängig" data-i18n-title data-i18n-aria-label disabled><span class="mdi mdi-undo"></span></button><button id="props-history-redo" class="tool-btn icon-only" type="button" title="Wiederholen" aria-label="Wiederholen" data-i18n-title data-i18n-aria-label disabled><span class="mdi mdi-redo"></span></button></span>
+        </header>
+        <div id="props-history" class="acc-body"></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="drop-overlay" id="drop-overlay" data-i18n hidden><span class="mdi mdi-tray-arrow-down"></span> knxprod-Dateien zum Import ablegen</div>
+  <script type="module" src="src/viewer/web/main.js"></script>
+</body>
+</html>

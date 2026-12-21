@@ -1,0 +1,16 @@
+{
+  "comment": "Kleinste Anlage im Bereich 14 ohne Testprodukte: Router 14.0.0, Linienkoppler 14.1.0, ein Gerät mit Adresse und eines im Werkszustand (Dummies, kein Manifest nötig).",
+  "format": "openknx-virtual",
+  "formatVersion": 1,
+  "name": "Bereich 14",
+  "area": 14,
+  "lines": [{ "id": "14.1" }],
+  "couplers": [
+    { "id": "router", "kind": "ipRouter", "mask": "091A", "style": "new", "ia": "14.0.0", "serial": "00FA091A0001", "tunnels": 4 },
+    { "id": "lk1", "kind": "line", "mask": "0912", "style": "new", "ia": "14.1.0", "serial": "00FA09120001" }
+  ],
+  "devices": [
+    { "id": "bcu1", "line": "14.1", "mask": "0012", "serial": "00FA00120001", "ia": "14.1.1" },
+    { "id": "sysb", "line": "14.1", "mask": "07B0", "serial": "00FA07B00001", "ia": null }
+  ]
+}

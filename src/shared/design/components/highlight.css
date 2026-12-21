@@ -1,0 +1,10 @@
+.tree-item.is-changed .tree-label { background: var(--color-highlight); margin-left: -3px; padding: 0 3px; height: var(--size-highlight-label-h); line-height: var(--size-highlight-label-h); }
+.hl-layer { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: -1; pointer-events: none; }
+.hl-band { position: absolute; left: var(--size-highlight-band-x); right: 0; height: max(0px, calc(var(--row-h, 0px) - var(--size-highlight-band-trim))); background: var(--color-highlight); }
+.data-table tbody tr.is-link-target td.is-changed, .data-table tbody tr.is-link-target:hover td.is-changed,
+.data-table tbody tr.selected.is-link-target td.is-changed, .data-table tbody tr.selected.is-link-target:hover td.is-changed { background: var(--color-link-target); box-shadow: none; }
+.data-table tbody tr td.is-changed, .data-table tbody tr:hover td.is-changed, .data-table tbody tr.selected td.is-changed, .data-table tbody tr.selected:hover td.is-changed { background: var(--color-highlight); }
+.data-table tbody tr.selected td.is-changed, .data-table tbody tr.selected:hover td.is-changed {
+  box-shadow: inset 0 1px var(--color-selection), inset 0 -1px var(--color-selection), inset 1px 0 var(--color-selection); }
+.param--cell.is-changed :is(.ui-input, .ui-select, .ui-updown, .ui-readonly):not(.is-warning, .is-invalid, :invalid) { background-color: var(--color-highlight); }
+.param--cell.is-changed :is(.ui-checkbox, .ui-radio input:checked) { box-shadow: 0 0 0 var(--size-highlight-ring) var(--color-highlight); }

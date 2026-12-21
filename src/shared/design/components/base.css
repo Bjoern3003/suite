@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  font-family: var(--font-family); font-variant-emoji: text; font-size: var(--font-size); line-height: var(--line-height);
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-openknx-green);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:where(input:not([type=checkbox], [type=radio]), select, textarea):focus { outline: none; border-color: var(--color-accent); }
+:where(:focus-visible) { outline-color: var(--color-accent); }
+:where(input, select, textarea, progress) { accent-color: var(--color-accent); }
+[hidden] { display: none !important; }
+
+.mdi.mdi-spin::before { animation-delay: var(--spin-phase, 0s); }
+
+.is-waiting, .is-waiting * { cursor: progress !important; }

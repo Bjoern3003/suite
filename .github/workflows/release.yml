@@ -1,0 +1,517 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]'
+      - 'test/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TZ: UTC   # nicht mehr nötig (Version immer UTC, ARB-22.11), schadet aber nicht
+
+jobs:
+  pruefen:
+    name: Tag prüfen
+    if: github.repository == 'OpenKNX/suite'
+    runs-on: ubuntu-24.04
+    outputs:
+      art: ${{ steps.meta.outputs.art }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+      version: ${{ steps.meta.outputs.version }}
+      epoch: ${{ steps.meta.outputs.epoch }}
+      image: ${{ steps.name.outputs.image }}
+      tags: ${{ steps.meta.outputs.tags }}
+    steps:
+      - name: Quellen holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Node bereitstellen
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+
+      - name: Image-Name bestimmen (ghcr.io/<Eigentümer>/<Repo>, alles klein)
+        id: name
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          repo="$(echo "$REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          echo "image=ghcr.io/${repo}" >> "$GITHUB_OUTPUT"
+
+      - name: Tag prüfen, Art und Version bestimmen
+        id: meta
+        env:
+          TAG: ${{ github.ref_name }}
+          IMAGE: ${{ steps.name.outputs.image }}
+        run: |
+          node scripts/shared/release-tag.mjs --image "$IMAGE" > "$RUNNER_TEMP/meta.txt"
+          cat "$RUNNER_TEMP/meta.txt"
+          cat "$RUNNER_TEMP/meta.txt" >> "$GITHUB_OUTPUT"
+
+  vorbereiten:
+    name: Vorbereiten (App-Stufen, Suite-Bündel)
+    if: github.repository == 'OpenKNX/suite'
+    needs: pruefen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.pruefen.outputs.epoch }}
+      OPENKNX_CHANNEL: ${{ needs.pruefen.outputs.art == 'test' && 'test' || 'release' }}
+    steps:
+      - name: Quellen holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Node bereitstellen
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Chromium für die Programmsymbole (Playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Ressourcen des Runners (vor dem Bau)
+        run: |
+          nproc
+          free -m
+          df -h .
+
+      - name: App-Stufe Suite bauen
+        run: node scripts/suite/build-desktop.mjs --nur-stufe build/app-stufen/suite
+
+      - name: Suite-Bündel für das Image bauen (build/suite/)
+        run: node scripts/shared/build.js suite
+
+      - name: Ressourcen des Runners (nach dem Bau)
+        if: always()
+        run: |
+          nproc
+          free -m
+          df -h .
+
+      - name: App-Stufe Suite hochladen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: app-stufe-suite
+          path: build/app-stufen/suite
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Suite-Bündel hochladen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: suite-buendel
+          path: build/suite
+          if-no-files-found: error
+          retention-days: 1
+
+  desktop:
+    name: Desktop Suite · ${{ matrix.anzeige }}
+    if: github.repository == 'OpenKNX/suite'
+    needs: [pruefen, vorbereiten]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        plattform: [windows, linux, mac]
+        include:
+          - plattform: windows
+            anzeige: Windows (exe + Installer)
+            ziel: windows-x64
+            art: exe
+            schalter: ''
+          - plattform: linux
+            anzeige: Linux (AppImage)
+            ziel: linux-x86_64
+            art: AppImage
+            schalter: --linux
+          - plattform: mac
+            anzeige: macOS (App)
+            ziel: mac-arm64
+            art: App
+            schalter: --mac
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.pruefen.outputs.epoch }}
+      SCHALTER: ${{ matrix.schalter }}
+      OPENKNX_CHANNEL: ${{ needs.pruefen.outputs.art == 'test' && 'test' || 'release' }}   # wie in „vorbereiten“ (UPD-2); das Packen baut das Bündel nicht neu
+      KPS_SCHALTER: ${{ matrix.plattform == 'windows' && '--kps-vorhanden' || '' }}
+    steps:
+      - name: Quellen holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Node bereitstellen
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+
+      - name: Laufzeit-Abhängigkeiten installieren (für die Zip)
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Werkzeuge für electron-builder installieren (scripts/shared/electron)
+        run: npm ci --prefix scripts/shared/electron --no-audit --no-fund
+
+      - name: rcodesign bereitstellen (macOS-App ad-hoc signieren)
+        if: matrix.plattform == 'mac'
+        env:
+          APPLE_CODESIGN_VERSION: 0.29.0
+          APPLE_CODESIGN_SHA256: dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002
+        run: |
+          url="https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F${APPLE_CODESIGN_VERSION}/apple-codesign-${APPLE_CODESIGN_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -o rcodesign.tar.gz "$url"
+          echo "${APPLE_CODESIGN_SHA256}  rcodesign.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf rcodesign.tar.gz -C "$RUNNER_TEMP"
+          install -m 0755 "$RUNNER_TEMP/apple-codesign-${APPLE_CODESIGN_VERSION}-x86_64-unknown-linux-musl/rcodesign" "$HOME/.local/bin/rcodesign"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/rcodesign" --version
+
+      - name: Wine für den Installer bereitstellen (nur Windows)
+        if: matrix.plattform == 'windows'
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends wine wine64 wine32:i386
+          wine --version
+
+      - name: App-Stufe holen (Suite)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: app-stufe-suite
+          path: build/app-stufen/suite
+
+      - name: Zugang zu OpenKNX/kps (GitHub App, nur Windows)
+        id: kps-token
+        if: matrix.plattform == 'windows'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ secrets.KPS_APP_ID }}
+          private-key: ${{ secrets.KPS_APP_KEY }}
+          owner: OpenKNX
+          repositories: kps
+          permission-contents: read
+
+      - name: kps.exe holen (nur Windows)
+        if: matrix.plattform == 'windows'
+        env:
+          GH_TOKEN: ${{ steps.kps-token.outputs.token }}
+        run: node scripts/devices/kps-holen.mjs
+
+      - name: Ressourcen des Runners (vor dem Bau)
+        run: |
+          nproc
+          free -m
+          df -h .
+
+      - name: Suite für ${{ matrix.ziel }} packen (eine Zip, Windows mit Installer)
+        env:
+          OPENKNX_SIGN_COMMAND: ${{ matrix.plattform == 'windows' && secrets.OPENKNX_SIGN_COMMAND || '' }}
+          OPENKNX_SIGN_PUBLISHER: ${{ matrix.plattform == 'windows' && vars.OPENKNX_SIGN_PUBLISHER || '' }}
+        run: node scripts/suite/build-desktop.mjs --aus-stufe build/app-stufen/suite $SCHALTER --nur-zips $KPS_SCHALTER
+
+      - name: Ressourcen des Runners (nach dem Bau)
+        if: always()
+        run: |
+          nproc
+          free -m
+          df -h .
+
+      - name: Dateien prüfen (Namen mit der Version des Tags, ein Programm unter festem Namen)
+        env:
+          VERSION: ${{ needs.pruefen.outputs.version }}
+          ZIEL: ${{ matrix.ziel }}
+          ART: ${{ matrix.art }}
+        run: |
+          dir="build/suite-desktop"
+          zip="${dir}/OpenKNX-Suite-${VERSION}-${ZIEL}.zip"
+          setup="${dir}/OpenKNX-Suite-${VERSION}-windows-x64-setup.exe"
+          anzahl="$(find "$dir" -maxdepth 1 -name '*.zip' | wc -l)"
+          if [ "$anzahl" != "1" ] || [ ! -f "$zip" ]; then echo "Erwartet genau eine Zip ${zip}, gefunden ${anzahl}"; ls -l "$dir"; exit 1; fi
+          gesamt="$(find "$dir" -maxdepth 1 -type f | wc -l)"
+          case "$ART" in exe) erwartet_dateien=2 ;; AppImage) erwartet_dateien=2 ;; *) erwartet_dateien=1 ;; esac
+          if [ "$gesamt" != "$erwartet_dateien" ]; then echo "Erwartet ${erwartet_dateien} Datei(en) in ${dir}, gefunden ${gesamt}"; ls -l "$dir"; exit 1; fi
+          if [ "$ART" = "exe" ]; then
+            if [ ! -f "$setup" ] || [ "$(head -c 2 "$setup")" != "MZ" ]; then echo "Installer fehlt oder ist keine Windows-Datei: ${setup}"; exit 1; fi
+          fi
+          if [ "$ART" = "AppImage" ]; then
+            appimage="${dir}/OpenKNX-Suite-${VERSION}-linux-x86_64.AppImage"
+            if [ ! -f "$appimage" ] || [ "$(head -c 4 "$appimage" | tail -c 3)" != "ELF" ]; then echo "AppImage fehlt oder ist keine ELF-Datei: ${appimage}"; exit 1; fi
+          fi
+          ls -l "$dir"
+          eintraege="$(unzip -Z1 "$zip")"
+          case "$ART" in
+            exe) erwartet="OpenKNX Suite.exe" ;;
+            AppImage) erwartet="OpenKNX Suite.AppImage" ;;
+            App) erwartet="OpenKNX Suite.app/" ;;
+            *) echo "Unbekannte Art: $ART"; exit 1 ;;
+          esac
+          if [ "${erwartet%/}" != "$erwartet" ]; then
+            fremd="$(echo "$eintraege" | awk -v p="$erwartet" 'index($0, p) != 1')"
+          else
+            fremd="$(echo "$eintraege" | awk -v p="$erwartet" '$0 != p')"
+          fi
+          if [ -n "$fremd" ] || [ -z "$eintraege" ]; then echo "Falscher Inhalt in $zip (erwartet: $erwartet):"; echo "$eintraege" | head -n 5; exit 1; fi
+          if [ "$ART" = "AppImage" ]; then
+            unzip -Z "$zip" | grep -q '^-rwxr-xr-x' || { echo "AppImage nicht 0755:"; unzip -Z "$zip"; exit 1; }
+          fi
+          if [ "$ART" = "exe" ]; then
+            kps="build/tmp/suite-desktop/win-unpacked/resources/kps.exe"
+            if [ ! -f "$kps" ] || [ "$(head -c 2 "$kps")" != "MZ" ]; then echo "kps.exe fehlt in der Windows-Fassung ($kps)"; exit 1; fi
+          else
+            fremd_kps="$(find build/tmp/suite-desktop -iname kps.exe 2>/dev/null)"
+            if [ -n "$fremd_kps" ] || echo "$eintraege" | grep -qi 'kps.exe'; then echo "kps.exe darf nur in der Windows-Fassung liegen"; exit 1; fi
+          fi
+
+      - name: Dateien als Artefakt hochladen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: desktop-${{ matrix.plattform }}
+          path: |
+            build/suite-desktop/*.zip
+            build/suite-desktop/*-setup.exe
+            build/suite-desktop/*.AppImage
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  docker:
+    name: Suite-Image (amd64 + arm64)
+    if: github.repository == 'OpenKNX/suite'
+    needs: [pruefen, vorbereiten]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    env:
+      IMAGE: ${{ needs.pruefen.outputs.image }}
+    steps:
+      - name: Quellen holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Suite-Bündel holen
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: suite-buendel
+          path: build/suite
+
+      - name: Buildx einrichten
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Bei ghcr.io anmelden
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image bauen und ohne Tag per Digest schieben (amd64 + arm64)
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64,linux/arm64
+          provenance: false
+          sbom: false
+          outputs: type=image,name=${{ needs.pruefen.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+          build-args: |
+            VERSION=${{ needs.pruefen.outputs.version }}
+            COMMIT=${{ github.sha }}
+
+      - name: Plattform-Digests aus dem geschobenen Index lesen und amd64 laden
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          case "$DIGEST" in sha256:????????????????????????????????????????????????????????????????) ;; *) echo "Kein gültiger Digest: $DIGEST"; exit 1 ;; esac
+          docker buildx imagetools inspect "${IMAGE}@${DIGEST}" --format '{{json .Manifest}}' > index.json
+          cat index.json
+          amd64="$(jq -r '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64")][0].digest // empty' index.json)"
+          arm64="$(jq -r '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "arm64")][0].digest // empty' index.json)"
+          for d in "$amd64" "$arm64"; do
+            case "$d" in sha256:????????????????????????????????????????????????????????????????) ;; *) echo "Plattform-Digest fehlt oder ungültig (amd64='$amd64', arm64='$arm64')"; exit 1 ;; esac
+          done
+          echo "PRUEF_IMAGE=${IMAGE}@${amd64}" >> "$GITHUB_ENV"
+          echo "PRUEF_IMAGE_ARM64=${IMAGE}@${arm64}" >> "$GITHUB_ENV"
+          docker pull --platform linux/amd64 "${IMAGE}@${amd64}"
+
+      - name: Inhalt von /app prüfen
+        run: |
+          docker create --platform linux/amd64 --name inhalt "$PRUEF_IMAGE"
+          docker cp inhalt:/app ./app-inhalt
+          docker rm inhalt
+          fehler=0
+          for muster in '*.map' '*.md' 'package.json' 'package-lock.json'; do
+            treffer="$(find app-inhalt -name "$muster")"
+            if [ -n "$treffer" ]; then echo "Unerwartet ($muster):"; echo "$treffer"; fehler=1; fi
+          done
+          if [ -n "$(find app-inhalt -type d \( -name src -o -name node_modules -o -name tests -o -name docs \))" ]; then echo "Unerwarteter Quellordner"; fehler=1; fi
+          test -f app-inhalt/THIRD-PARTY-LICENSES.txt || { echo "THIRD-PARTY-LICENSES.txt fehlt"; fehler=1; }
+          test ! -e app-inhalt/viewer || { echo "Viewer im Image"; fehler=1; }
+          for datei in start.css logo-mono.svg editor.svg devices.svg virtual.svg; do
+            test -f "app-inhalt/start/$datei" || { echo "start/$datei fehlt"; fehler=1; }
+          done
+          if grep -rl '__name(' app-inhalt --include='*.mjs'; then echo "keepNames-Spuren im Bündel"; fehler=1; fi
+          exit $fehler
+
+      - name: Werkzeuge hinter dem einen Port starten und alle Pfade abfragen
+        run: |
+          docker run -d --platform linux/amd64 --name suite-check -e OPENKNX_PASSWORD=pruefung -e OPENKNX_VIRTUAL_ISOLATED=1 \
+            -p 6569:6569 "$PRUEF_IMAGE"
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:6569/_health -o /dev/null; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs suite-check
+          if [ "$ok" != "1" ]; then echo "Nicht alle Werkzeuge antworten"; exit 1; fi
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:6569/)" = "401"
+          for p in / /editor/ /devices/ /virtual/ /editor/api/auth /devices/api/auth /virtual/api/auth /_health; do
+            curl -fsS -H 'Authorization: Bearer pruefung' "http://127.0.0.1:6569$p" -o /dev/null || { echo "Fehler: $p"; exit 1; }
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer pruefung' http://127.0.0.1:6569/viewer/)" = "404"
+          docker exec suite-check node /app/start.mjs --health
+          curl -fsS -c /tmp/suite-cookie -H 'Authorization: Bearer pruefung' http://127.0.0.1:6569/devices/api/auth -o /dev/null
+          curl -fsS -b /tmp/suite-cookie -X PATCH -H 'Content-Type: application/json' -d '{"set":{"openknx.pruefung":"vor-dem-beenden"}}' http://127.0.0.1:6569/devices/api/view -o /dev/null
+          docker stop -t 30 suite-check
+          test "$(docker inspect -f '{{.State.ExitCode}}' suite-check)" = "0"
+          docker start suite-check
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:6569/_health -o /dev/null; then ok=1; break; fi
+            sleep 2
+          done
+          if [ "$ok" != "1" ]; then docker logs suite-check; echo "Neustart: nicht alle Werkzeuge antworten"; exit 1; fi
+          curl -fsS -H 'Authorization: Bearer pruefung' http://127.0.0.1:6569/devices/api/view | grep -q 'vor-dem-beenden' || { docker logs suite-check; echo "Ansicht nach dem Neustart verloren"; exit 1; }
+          docker stop -t 30 suite-check
+          test "$(docker inspect -f '{{.State.ExitCode}}' suite-check)" = "0"
+
+      - name: QEMU einrichten (nur zum Starten von arm64)
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
+
+      - name: arm64 kurz starten
+        run: |
+          docker pull --platform linux/arm64 "$PRUEF_IMAGE_ARM64"
+          docker run -d --platform linux/arm64 --name suite-arm -e OPENKNX_PASSWORD=pruefung -e OPENKNX_VIRTUAL_ISOLATED=1 \
+            -p 6570:6569 "$PRUEF_IMAGE_ARM64"
+          ok=0
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:6570/_health -o /dev/null; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs suite-arm
+          if [ "$ok" != "1" ]; then echo "arm64: nicht alle Werkzeuge antworten"; exit 1; fi
+          docker stop -t 30 suite-arm
+
+  release:
+    name: Tags setzen und GitHub-Release anlegen
+    if: github.repository == 'OpenKNX/suite'
+    needs: [pruefen, desktop, docker]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      packages: write
+    env:
+      IMAGE: ${{ needs.pruefen.outputs.image }}
+      DIGEST: ${{ needs.docker.outputs.digest }}
+    steps:
+      - name: Skript für die Beschreibung holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          path: quellen
+          sparse-checkout: |
+            scripts/shared/release-notes.mjs
+            scripts/shared/release-assets.mjs
+            src/shared/server/suite/release-assets.js
+            src/shared/desktop-kit
+            src/shared/repo/main.mjs
+            src/shared/repo/root.mjs
+            src/shared/repo/laufwerk.mjs
+            package.json
+            RELEASE_NOTES.md
+          sparse-checkout-cone-mode: false
+
+      - name: Die Dateien holen (eine Zip je Plattform, Installer und AppImage)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: zips
+
+      - name: Fünf Dateien mit der Version des Tags prüfen (drei Zips, Installer, AppImage; keine Beschreibungsdateien)
+        env:
+          VERSION: ${{ needs.pruefen.outputs.version }}
+        run: |
+          n="$(find zips -maxdepth 1 -name "OpenKNX-Suite-${VERSION}-*.zip" | wc -l)"
+          installer="$(find zips -maxdepth 1 -name "OpenKNX-Suite-${VERSION}-windows-x64-setup.exe" | wc -l)"
+          appimage="$(find zips -maxdepth 1 -name "OpenKNX-Suite-${VERSION}-linux-x86_64.AppImage" | wc -l)"
+          total="$(find zips -maxdepth 1 -type f | wc -l)"
+          if [ "$n" != "3" ] || [ "$installer" != "1" ] || [ "$appimage" != "1" ] || [ "$total" != "5" ]; then echo "Erwartet 3 Zips, Installer und AppImage der Version ${VERSION}, gefunden ${n} Zips, ${installer} Installer, ${appimage} AppImage, ${total} Dateien"; ls -l zips; exit 1; fi
+          ls -l zips
+
+      - name: assets.json erzeugen und prüfen
+        env:
+          VERSION: ${{ needs.pruefen.outputs.version }}
+          ART: ${{ needs.pruefen.outputs.art }}
+        run: |
+          if [ "$ART" = "test" ]; then kanal="test"; else kanal="release"; fi
+          node quellen/scripts/shared/release-assets.mjs --dir zips --version "$VERSION" --channel "$kanal"
+          node quellen/scripts/shared/release-assets.mjs --dir zips --version "$VERSION" --channel "$kanal" --pruefen
+          ls -l zips
+
+      - name: Buildx einrichten
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Bei ghcr.io anmelden
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags auf das geprüfte Image setzen
+        env:
+          TAGS: ${{ needs.pruefen.outputs.tags }}
+        run: |
+          case "$DIGEST" in sha256:????????????????????????????????????????????????????????????????) ;; *) echo "Kein gültiger Digest: $DIGEST"; exit 1 ;; esac
+          args=()
+          while IFS= read -r t; do
+            if [ -n "$t" ]; then args+=(-t "$t"); fi
+          done <<< "$TAGS"
+          if [ "${#args[@]}" -eq 0 ]; then echo "Keine Image-Tags"; exit 1; fi
+          docker buildx imagetools create "${args[@]}" "${IMAGE}@${DIGEST}"
+          docker buildx imagetools inspect "$(echo "$TAGS" | head -n 1)"
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          ART: ${{ needs.pruefen.outputs.art }}
+          VERSION: ${{ needs.pruefen.outputs.version }}
+          PRERELEASE: ${{ needs.pruefen.outputs.prerelease }}
+          IMAGE: ${{ needs.pruefen.outputs.image }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then art_flag="--prerelease"; else art_flag="--latest"; fi
+          titel="$(ASSETS_DIR=zips node quellen/scripts/shared/release-notes.mjs notes.md)"
+          gh release create "$TAG" zips/* --repo "$REPO" --verify-tag --title "$titel" --notes-file notes.md "$art_flag"

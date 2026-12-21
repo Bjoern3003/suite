@@ -1,0 +1,108 @@
+.topology-tree { color: var(--color-text-tab); user-select: none; }
+.topology-row {
+  position: relative; display: flex; align-items: flex-start; box-sizing: border-box; height: var(--size-topology-row-h);
+  padding: var(--size-topology-pad-y) 6px 0 calc(var(--size-topology-x) + (var(--depth, 1) - 1) * var(--size-topology-indent));
+  white-space: nowrap; cursor: default;
+}
+.topology-row.is-root { padding-left: var(--size-topology-root-x); }
+.topology-row.is-root.is-collapsible { padding-left: var(--size-topology-x); }
+.topology-row.is-root.is-collapsible .topology-toggle, .topology-tree.is-stepped .topology-row.is-root.is-collapsible .topology-toggle { left: calc(var(--size-topology-x) - var(--size-topology-toggle-x)); }
+.topology-row:hover { background: var(--color-surface-hover); }
+.topology-row.is-selected { background: var(--color-topology-selected); }
+.topology-tree:focus .topology-row.is-selected, .topology-tree:focus-within .topology-row.is-selected { background: var(--color-tree-focus-bg); color: var(--color-tree-focus-text); }
+.topology-tree.is-stepped .topology-row:not(.is-root) { padding-left: calc(var(--size-topology-x) + max(0px, (var(--depth, 1) - 1) * var(--size-topology-step) - var(--size-topology-step-trim))); }
+.topology-tree.is-stepped .topology-toggle { left: calc(var(--size-topology-x) + max(0px, (var(--depth, 1) - 1) * var(--size-topology-step) - var(--size-topology-step-trim)) - var(--size-topology-toggle-x)); }
+.topology-row.is-drop-target { background: var(--color-surface-pressed); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.topology-toggle {
+  position: absolute; top: var(--size-topology-pad-y);
+  left: calc(var(--size-topology-x) + (var(--depth, 1) - 1) * var(--size-topology-indent) - var(--size-topology-toggle-x));
+  width: var(--size-icon); height: var(--size-icon); font-size: var(--size-icon); line-height: var(--size-icon); text-align: center;
+  color: var(--color-text-muted); cursor: pointer;
+}
+.topology-icon { flex: none; width: var(--size-icon); height: var(--size-icon); margin-right: var(--size-topology-gap); font-size: var(--size-icon); line-height: var(--size-icon); text-align: center; color: var(--color-text-muted); }
+.topology-icon.is-folder { color: var(--color-icon-folder); }
+.topology-icon.is-tp { color: var(--color-icon-line); }
+.topology-icon.is-rf { color: var(--color-icon-line-rf); }
+.topology-icon.is-ip { color: var(--color-icon-line-ip); }
+.topology-icon.is-com { color: var(--color-accent); }
+.has-secure-badge { position: relative; }
+.has-secure-badge::after { content: "\F0498"; position: absolute; right: var(--space-secure-badge-x); bottom: var(--space-secure-badge-y); font: normal normal normal var(--size-secure-badge)/1 "Material Design Icons"; pointer-events: none; }
+.has-secure-badge::before {
+  -webkit-mask: radial-gradient(ellipse var(--size-secure-badge-cut-rx) var(--size-secure-badge-cut-ry) at calc(100% - var(--space-secure-badge-cut-x)) calc(100% - var(--space-secure-badge-cut-y)), transparent 98%, currentColor 100%);
+          mask: radial-gradient(ellipse var(--size-secure-badge-cut-rx) var(--size-secure-badge-cut-ry) at calc(100% - var(--space-secure-badge-cut-x)) calc(100% - var(--space-secure-badge-cut-y)), transparent 98%, currentColor 100%);
+}
+.has-pa-mark { position: relative; background: linear-gradient(var(--color-pa-mark), var(--color-pa-mark)) right top / var(--size-pa-mark) var(--size-pa-mark) no-repeat; }
+.has-pa-mark::before {
+  -webkit-mask: conic-gradient(at calc(100% - var(--size-pa-mark-cut)) var(--size-pa-mark-cut), transparent 0 90deg, currentColor 90deg);
+          mask: conic-gradient(at calc(100% - var(--size-pa-mark-cut)) var(--size-pa-mark-cut), transparent 0 90deg, currentColor 90deg);
+}
+.has-secure-badge.has-pa-mark::before {
+  -webkit-mask: radial-gradient(ellipse var(--size-secure-badge-cut-rx) var(--size-secure-badge-cut-ry) at calc(100% - var(--space-secure-badge-cut-x)) calc(100% - var(--space-secure-badge-cut-y)), transparent 98%, currentColor 100%),
+                conic-gradient(at calc(100% - var(--size-pa-mark-cut)) var(--size-pa-mark-cut), transparent 0 90deg, currentColor 90deg);
+  -webkit-mask-composite: source-in;
+          mask: radial-gradient(ellipse var(--size-secure-badge-cut-rx) var(--size-secure-badge-cut-ry) at calc(100% - var(--space-secure-badge-cut-x)) calc(100% - var(--space-secure-badge-cut-y)), transparent 98%, currentColor 100%),
+                conic-gradient(at calc(100% - var(--size-pa-mark-cut)) var(--size-pa-mark-cut), transparent 0 90deg, currentColor 90deg);
+          mask-composite: intersect;
+}
+.topology-icon.is-tunnel { color: var(--color-icon-tunnel); }
+.topology-count { flex: none; box-sizing: border-box; min-width: var(--size-topology-count); height: var(--size-topology-count); padding: 0 4px; margin-left: var(--size-topology-gap); border-radius: 2px; background: var(--color-border-tab); line-height: var(--size-topology-count); text-align: center; }
+.topology-badge { flex: none; margin-left: 4px; font-size: var(--size-topology-badge); line-height: var(--size-icon); color: var(--color-favorite); }
+.topology-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: var(--size-icon); white-space: pre; }
+.topology-tree:focus { outline: none; }
+.topology-row[draggable=true] { cursor: default; }
+.topology-menu { position: fixed; z-index: 200; min-width: 180px; padding: 2px 0; background: var(--color-surface-chrome); border: 1px solid var(--color-border-tab); box-shadow: 1px 1px 2px var(--color-shadow-menu); color: var(--color-text-menu); user-select: none; }
+.topology-menu-item { display: flex; align-items: center; gap: 8px; height: var(--size-col-menu-item-h); padding: 0 22px 0 6px; cursor: default; white-space: nowrap; }
+.topology-menu-item:hover, .topology-menu-item.is-active { background: var(--color-surface-hover); }
+.topology-menu-item.is-pressed { background: var(--color-accent); color: var(--color-text-inverse); }
+.topology-menu-item.is-disabled { color: var(--color-text-disabled); }
+.topology-menu-item.is-disabled:hover { background: transparent; }
+.topology-menu-icon { width: var(--size-icon); font-size: var(--size-icon); text-align: center; }
+.topology-menu-header { display: flex; align-items: center; gap: 8px; height: var(--size-col-menu-item-h); padding: 0 22px 0 6px; cursor: default; white-space: nowrap; color: var(--color-text-muted); max-width: 360px; box-sizing: border-box; }
+.topology-menu-header .topology-menu-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topology-menu-sep { height: 1px; margin: 4px 6px; background: var(--color-border-tab); }
+.topology-icon[class*="is-space-"], .topology-icon[class*="is-usage-"] { font-size: var(--size-space-glyph); }
+.topology-icon[class*="is-space-"]::before, .topology-icon[class*="is-usage-"]::before { margin: 0 -1px; }
+.mdi.is-space-root, .mdi.is-space-building, .mdi.is-usage-bathroom, .mdi.is-usage-utility { color: var(--color-space-building); }
+.mdi.is-space-room, .mdi.is-space-stairway, .mdi.is-space-cabinet, .mdi.is-usage-dressingroom, .mdi.is-usage-balcony, .mdi.is-usage-meetingroom, .mdi.is-usage-hall,
+.mdi.is-usage-entrance, .mdi.is-usage-diningroom, .mdi.is-usage-fitness, .mdi.is-usage-hometheater, .mdi.is-usage-mediaroom, .mdi.is-usage-pool, .mdi.is-usage-technical,
+.mdi.is-usage-toilet, .mdi.is-usage-staircase, .mdi.is-usage-wellness { color: var(--color-space-neutral); }
+.mdi.is-space-floor, .mdi.is-space-corridor, .mdi.is-usage-corridor { color: var(--color-space-green); }
+.mdi.is-space-buildingPart { color: var(--color-space-part); }
+.mdi.is-usage-garden { color: var(--color-usage-garden); }
+.mdi.is-usage-parking { color: var(--color-usage-parking); }
+.mdi.is-usage-bedroom, .mdi.is-usage-office { color: var(--color-usage-wood); }
+.mdi.is-usage-livingroom, .mdi.is-usage-terrace { color: var(--color-usage-purple); }
+.mdi.is-usage-storeroom { color: var(--color-usage-box); }
+.mdi.is-usage-nursery { color: var(--color-usage-blue); }
+.mdi.is-ga-root, .mdi.is-ga-main { color: var(--color-ga-main); }
+.mdi.is-ga-middle { color: var(--color-ga-middle); }
+.mdi.is-device, .col-table td.lead .mdi.is-device { color: var(--color-icon-device); }
+.mdi.is-ga, .col-table td.lead .mdi.is-ga { color: var(--color-ga); }
+.mdi.is-usage-garage { color: var(--color-usage-steel); }
+.mdi.is-usage-kitchen { color: var(--color-usage-light); }
+
+.mdi.is-func-light, .col-table td.lead .mdi.is-func-light { color: var(--color-func-light); }
+.mdi.is-func-blind, .col-table td.lead .mdi.is-func-blind { color: var(--color-func-blind); }
+.mdi.is-func-heat, .col-table td.lead .mdi.is-func-heat { color: var(--color-func-heat); }
+.mdi.is-func-socket, .col-table td.lead .mdi.is-func-socket { color: var(--color-func-socket); }
+.mdi.is-func-custom, .col-table td.lead .mdi.is-func-custom { color: var(--color-func-custom); }
+.mdi.is-trade, .col-table td.lead .mdi.is-trade { color: var(--color-trade); }
+
+.topology-menu-label { flex: 1; }
+.topology-menu-key { margin-left: 16px; margin-right: -10px; color: var(--color-text-muted); font-size: var(--font-size-menu-key); }
+.topology-menu-key.alternate { display: inline-grid; justify-items: end; }
+.topology-menu-key-alt { grid-area: 1 / 1; display: inline-flex; align-items: center; white-space: nowrap; animation: topology-menu-alt 4s linear infinite; }
+.topology-menu-key-alt + .topology-menu-key-alt { animation-delay: -2s; }
+@keyframes topology-menu-alt { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .topology-menu-key-alt { animation: none; }
+  .topology-menu-key-alt + .topology-menu-key-alt { display: none; }
+}
+.topology-menu-key + .topology-menu-arrow, .topology-menu-key + .topology-menu-badge { margin-left: 0; }
+.topology-menu-key:has(+ .topology-menu-arrow), .topology-menu-key:has(+ .topology-menu-badge) { margin-right: 0; }
+.topology-menu-item.is-disabled .topology-menu-key { color: var(--color-text-disabled); }
+.topology-menu-key .tip-keychip { margin-left: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+.topology-menu-item.is-disabled .topology-menu-key .tip-keychip { color: var(--color-text-disabled); }
+.topology-menu-arrow { margin-right: -16px; font-size: var(--size-icon); }
+.topology-menu-badge { margin-right: -16px; font-size: var(--size-icon); color: var(--color-text-muted); }
+.topology-menu-item.is-open { background: var(--color-surface-hover); }

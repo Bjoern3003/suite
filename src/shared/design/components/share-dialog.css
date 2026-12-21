@@ -1,0 +1,24 @@
+.share-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.share-dialog .form-label { font-weight: var(--font-weight-normal); color: var(--color-text-tab); line-height: var(--line-height); }
+.share-dialog .form-input { height: 24px; padding: 0 4px; border-color: var(--color-ctrl-border); }
+.share-dialog .form-field { gap: 4px; }
+.share-dialog .form-field--check { gap: 6px; }
+.share-dialog .form-field--check .form-label { color: var(--color-text); }
+.share-intro { margin: 0; color: var(--color-text-muted); line-height: var(--line-height); }
+.share-tools { display: flex; align-items: center; gap: 6px; }
+.share-tools .share-search, .share-tools .share-search.has-help { flex: 1; min-width: 0; width: auto; }
+.share-list { max-height: min(var(--size-import-list-h), 50vh); overflow: auto; border: 1px solid var(--color-line); background: var(--color-surface); }
+.share-list[hidden] { display: none; }
+.share-line, .share-device { display: flex; align-items: center; gap: 6px; min-height: var(--size-import-row-h); padding: 0 6px; line-height: var(--line-height); cursor: default; }
+.share-line { position: sticky; top: 0; z-index: 1; background: var(--color-surface-panel); border-bottom: 1px solid var(--color-line); font-weight: var(--font-weight-semibold); }
+.share-device { padding-left: 24px; }
+.share-device + .share-device { border-top: 1px solid var(--color-line); }
+.share-device:hover { background: var(--color-surface-panel); }
+.share-device.is-disabled { color: var(--color-text-disabled); }
+.share-icon { flex: none; font-size: 16px; line-height: var(--line-height); color: var(--color-text-muted); }
+.share-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-product, .share-count { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-muted); font-weight: var(--font-weight-normal); }
+.share-empty { padding: 12px 6px; border: 1px solid var(--color-line); color: var(--color-text-muted); line-height: var(--line-height); }
+.share-empty[hidden] { display: none; }
+.share-summary { color: var(--color-text-muted); }
+.share-options { display: flex; flex-direction: column; gap: 4px; }

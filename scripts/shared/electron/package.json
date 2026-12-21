@@ -1,0 +1,10 @@
+{
+  "name": "openknx-electron-tools",
+  "private": true,
+  "description": "Electron-Werkzeug der Desktop-Builds von OpenKNX Editor und OpenKNX Virtual (electron, electron-builder, ohne Konfiguration) – installiert wird bei Bedarf mit npm ci (src/shared/desktop-kit/tools.mjs), siehe docs/editor/desktop.md",
+  "license": "EUPL-1.2",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

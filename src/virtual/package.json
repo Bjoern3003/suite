@@ -1,0 +1,20 @@
+{
+  "name": "@openknx/virtual",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenKNX Virtual – eigenständiger virtueller KNX-Bus mit Anlagen-Config, Zustandsdatei und Fenster",
+  "license": "EUPL-1.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "openknx-virtual": "bin/openknx-virtual.mjs"
+  },
+  "scripts": {
+    "test": "vitest run --root ../.. --project unit --passWithNoTests tests/virtual",
+    "lint": "cd ../.. && eslint --cache --cache-location node_modules/.cache/eslint-virtual/ src/virtual scripts/virtual tests/virtual --max-warnings 0 && node scripts/virtual/check-boundary.mjs",
+    "check:boundary": "node ../../scripts/virtual/check-boundary.mjs",
+    "i18n:check": "node ../../scripts/shared/i18n-check.mjs --roots . --dict i18n/en/virtual.js --strict"
+  }
+}

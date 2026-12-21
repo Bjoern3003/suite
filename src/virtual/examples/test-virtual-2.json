@@ -1,0 +1,49 @@
+{
+  "comment": "Testkonfig „Test Virtual 2“ (VIR-47.1, docs/virtual/spec/testprojekt.md): eigene Anlage nur im Bereich 14 und auf dem IP-Backbone 0.0 – RF, KNX Secure (Data und IP), Segment- und Secure-Koppler. Alle Router und IP-Geräte sind sicher (af9e, afbf): gesichert und offen routende Teilnehmer sprechen nicht miteinander (03_08_09 §2.2.1.4.5), darum kein offener Router in den Bereichen 10 bis 13. Geräte im Werkszustand (ohne PA), Koppler mit Adresse; Seriennummern nach VIR-16.5 (00FA:0BBLLGGG, ohne PA Linie und laufende Nummer = die PA, die das ETS-Projekt vergibt; Ausnahme afbf mit projectIa 0.0.200); Domänenadressen je RF-Linie bzw. -Segment = Segment.DomainAddress im ETS-Projekt. Start: npm run virtual:test2; ETS-Projekt: npm run build:virtual:project -- --config src/virtual/examples/test-virtual-2.json --out <datei.knxproj>.",
+  "format": "openknx-virtual",
+  "formatVersion": 1,
+  "name": "Test Virtual 2",
+  "area": 14,
+  "products": {
+    "manifest": "../../../tests/fixtures/out/testdevices/signed/manifest.json"
+  },
+  "lines": [
+    { "id": "14.1", "comment": "TP: Data-Secure-Gerät und ungesichertes System-B-Gerät hinter einem Linienkoppler" },
+    { "id": "14.2", "comment": "TP hinter dem Secure-Proxy (0912)" },
+    { "id": "14.3", "segments": 2, "comment": "TP in zwei Segmenten: TP-TP-Segmentkoppler 14.3.64 verbindet Segment 0 und 1" },
+    { "id": "14.4", "medium": "RF", "domain": "00FA000E0400", "comment": "RF-Linie hinter dem TP/RF-Medienkoppler 14.4.0 (af97, RF Ready)" },
+    { "id": "14.5", "segments": 2, "media": ["TP", "RF"], "domain": [null, "00FA000E0501"], "comment": "TP-Linie mit RF-Segment hinter dem TP/RF-Segmentkoppler 14.5.64" },
+    { "id": "14.6", "medium": "RF", "domain": "00FA000E0600", "comment": "RF-Linie hinter dem TP/RF-Secure-Proxy 14.6.0" },
+    { "id": "14.7", "medium": "RF", "domain": "00FA000E0700", "comment": "eigene RF-Linie für RF Multi hinter dem TP/RF-Medienkoppler 14.7.0 mit RfMultiFast/RfMultiSlow (af98)" }
+  ],
+  "couplers": [
+    { "id": "router-14-0-0", "kind": "ipRouter", "product": "af9e", "style": "new", "ia": "14.0.0", "serial": "00FA01400000", "tunnels": 4, "endpoint": { "port": 33671, "core": 2, "tunnelling": 2 }, "comment": "sicherer IP-Router (Data + IP Secure), Schnittstelle der ETS6; fester Port 33671, damit die ETS6 ihn nach einem frischen Start (ohne XML-Datei) wiederfindet" },
+    { "id": "lk-14-1-0", "kind": "line", "product": "af94", "style": "new", "ia": "14.1.0", "serial": "00FA01401000" },
+    { "id": "spx-14-2-0", "kind": "line", "product": "af96", "style": "new", "ia": "14.2.0", "serial": "00FA01402000", "comment": "Secure-Proxy (0912) als Linienkoppler" },
+    { "id": "lk-14-3-0", "kind": "line", "product": "af94", "style": "new", "ia": "14.3.0", "serial": "00FA01403000" },
+    { "id": "seg-14-3-64", "kind": "segment", "product": "af95", "style": "new", "ia": "14.3.64", "serial": "00FA01403064", "segments": [0, 1], "couplerType": "segment", "comment": "TP-TP-Segmentkoppler" },
+    { "id": "mk-14-4-0", "kind": "line", "product": "af97", "ia": "14.4.0", "serial": "00FA01404000", "comment": "TP/RF-Medienkoppler (RF Ready, MT-0 MT-2) vor der RF-Linie" },
+    { "id": "lk-14-5-0", "kind": "line", "product": "af94", "style": "new", "ia": "14.5.0", "serial": "00FA01405000" },
+    { "id": "seg-14-5-64", "kind": "segment", "product": "af9c", "ia": "14.5.64", "serial": "00FA01405064", "segments": [0, 1], "couplerType": "segment", "comment": "TP/RF-Segmentkoppler vor dem RF-Segment" },
+    { "id": "spx-14-6-0", "kind": "line", "product": "af9d", "ia": "14.6.0", "serial": "00FA01406000", "comment": "TP/RF-Secure-Proxy (2920) als Medienkoppler vor der RF-Linie" },
+    { "id": "mk-14-7-0", "kind": "line", "product": "af98", "ia": "14.7.0", "serial": "00FA01407000", "comment": "TP/RF-Medienkoppler mit RF Multi und Security Proxy (SecurityProxy RfReady RfMultiFast RfMultiSlow, af98 ab 1.4) vor der RF-Multi-Linie" }
+  ],
+  "devices": [
+    { "id": "afbf-0-0", "line": "0.0", "product": "afbf", "serial": "00FA00000001", "ia": null, "projectIa": "0.0.200", "endpoint": { "port": 33672 }, "comment": "sicheres IP-Gerät (57B0, Data + IP Secure); fester Port 33672 seiner Schnittstelle; PA im ETS-Projekt 0.0.200 (Ausnahme von VIR-16.5: die ETS6 sendet über gefundenes KNX IP Routing immer mit 0.0.1 (RS-92), 0.0.1 ist reserviert), Virtual startet im Werkszustand ohne PA" },
+    { "id": "afb7-14-1", "line": "14.1", "product": "afb7", "serial": "00FA01401001", "ia": null, "comment": "Data-Secure-Gerät (07B0)" },
+    { "id": "afb4-14-1", "line": "14.1", "product": "afb4", "serial": "00FA01401002", "ia": null, "comment": "ungesichertes System-B-Gerät (07B0)" },
+    { "id": "afb7-14-2", "line": "14.2", "product": "afb7", "serial": "00FA01402001", "ia": null, "comment": "Data-Secure-Gerät hinter dem Secure-Proxy" },
+    { "id": "afb2-14-2", "line": "14.2", "product": "afb2", "serial": "00FA01402002", "ia": null, "comment": "ungesichertes System-B-Gerät hinter dem Secure-Proxy" },
+    { "id": "afb4-14-3-s0", "line": "14.3", "segment": 0, "product": "afb4", "serial": "00FA01403001", "ia": null, "comment": "TP-Segment 0" },
+    { "id": "afb1-14-3-s1", "line": "14.3", "segment": 1, "product": "afb1", "serial": "00FA01403002", "ia": null, "comment": "TP-Segment 1 hinter dem Segmentkoppler" },
+    { "id": "af72-14-4", "line": "14.4", "product": "af72", "serial": "00FA01404001", "ia": null, "comment": "RF 2705 bidirektional" },
+    { "id": "af73-14-4", "line": "14.4", "product": "af73", "serial": "00FA01404002", "ia": null, "comment": "RF 2705 unidirektional (nur senden)" },
+    { "id": "afb8-14-4", "line": "14.4", "product": "afb8", "serial": "00FA01404003", "ia": null, "comment": "RF 27B0 bidirektional" },
+    { "id": "afbe-14-4", "line": "14.4", "product": "afbe", "serial": "00FA01404004", "ia": null, "comment": "RF 27B0 Data Secure" },
+    { "id": "afb0-14-5-s0", "line": "14.5", "segment": 0, "product": "afb0", "serial": "00FA01405001", "ia": null, "comment": "TP-Segment 0" },
+    { "id": "af72-14-5-s1", "line": "14.5", "segment": 1, "product": "af72", "serial": "00FA01405002", "ia": null, "comment": "RF-Segment: 2705 bidirektional" },
+    { "id": "afb8-14-5-s1", "line": "14.5", "segment": 1, "product": "afb8", "serial": "00FA01405003", "ia": null, "comment": "RF-Segment: 27B0 bidirektional" },
+    { "id": "afbe-14-6", "line": "14.6", "product": "afbe", "serial": "00FA01406001", "ia": null, "comment": "RF 27B0 Data Secure hinter dem Secure-Proxy" },
+    { "id": "afb9-14-7", "line": "14.7", "product": "afb9", "serial": "00FA01407001", "ia": null, "comment": "RF Multi (27B0) hinter dem RF-Multi-Medienkoppler" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "host": "127.0.0.1",
+  "port": 3671,
+  "line": "1.1",
+  "ia": "1.1.250",
+  "tunnels": 4,
+  "maxApdu": 15,
+  "name": "OpenKNX Simulator",
+  "serial": "00FA:53494D01",
+  "devices": [
+    { "mask": "0012", "ia": "1.1.1", "app": "loaded" },
+    { "mask": "0021", "ia": "1.1.2" },
+    { "mask": "0705", "ia": "1.1.3", "app": "loaded", "serial": "00FA:0705AA03" },
+    { "mask": "07B0", "ia": "1.1.5", "app": "loaded" },
+    { "mask": "07B0", "ia": "1.1.6", "progMode": true },
+    { "mask": "07B0", "ia": "1.1.7", "options": { "maxApdu": 254 } }
+  ]
+}

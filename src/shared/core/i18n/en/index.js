@@ -1,0 +1,25 @@
+import common from './common.js';
+import shell from './shell.js';
+import catalog from './catalog.js';
+import device from './device.js';
+import project from './project.js';
+import buildings from './buildings.js';
+import groups from './groups.js';
+import server from './server.js';
+import start from './start.js';
+import date from './date.js';
+import color from './color.js';
+import diagnostics from './diagnostics.js';
+import desktop from './desktop.js';
+import onlineCatalog from './online-catalog.js';
+import select from './select.js';
+import programming from './programming.js';
+import searchFolders from './search-folders.js';
+import master from './master.js';
+import extensions from './extensions.js';
+import testsuite from './testsuite.js';
+import update from './update.js';
+import interfaceAddress from './interface-address.js';
+
+export const PARTS = { common, shell, catalog, device, project, buildings, groups, server, start, date, color, diagnostics, desktop, onlineCatalog, select, programming, searchFolders, master, extensions, testsuite, update, interfaceAddress };
+export const en = Object.assign({}, ...Object.values(PARTS));

@@ -1,0 +1,52 @@
+.props { position: relative; z-index: 50; width: var(--size-props-w); flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--color-surface-chrome); border-left: 1px solid var(--color-border); color: var(--color-text); }
+.props-head { flex: none; display: flex; align-items: center; gap: 8px; height: var(--size-props-head-h); padding: 0 10px 0 12px; }
+.props-rail { position: relative; z-index: 50; flex: none; display: flex; flex-direction: column; width: var(--size-props-rail-w); box-sizing: border-box; background: var(--color-surface-chrome); border-left: 1px solid var(--color-border); }
+.props-rail-row, .props-rail-item { flex: none; border-bottom: 1px solid var(--color-border); }
+.props-rail-row { box-sizing: content-box; height: var(--size-props-rail-row); }
+.props-rail .props-collapse { display: block; width: 24px; height: 24px; margin: 8px 0 0 7px; }
+.props-rail-item { display: flex; align-items: flex-start; box-sizing: border-box; width: 100%; height: var(--size-props-rail-row); padding: 11px 0 0 11px; border-top: 0; border-left: 0; border-right: 0; background: transparent; color: var(--color-text-tab); cursor: pointer; }
+.props-rail-item .mdi { display: block; width: var(--size-icon); height: var(--size-icon); font-size: var(--size-icon); line-height: var(--size-icon); }
+.props-rail-item:hover:not(:disabled) { background: var(--color-surface-hover); }
+.props-rail-item:disabled { color: var(--color-text-disabled); cursor: default; }
+.props-rail-item.is-active { background: var(--color-surface-pressed); }
+.props-rail-item.is-active .mdi { color: var(--color-icon-active); }
+.props-title { flex: 1; font-size: var(--font-size-m); }
+.props-collapse { width: 22px; height: 22px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); cursor: pointer; padding: 0; font-size: var(--font-size-m); color: var(--color-text); }
+.props-collapse:disabled { color: var(--color-text-disabled); cursor: default; }
+.props-tabs { flex: none; display: flex; align-items: flex-start; box-sizing: border-box; height: var(--size-props-tabs-h); padding: 0 10px; border-bottom: 1px solid var(--color-border-tab); }
+.props-tabs[hidden] { display: none; }
+.props-tabs button { flex: 0 1 var(--size-props-tab-w); min-width: 0; box-sizing: border-box; height: 43px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; padding-top: 4px; border: 1px solid transparent; border-bottom: 0; background: transparent; cursor: pointer; color: var(--color-text-tab); font: inherit; line-height: var(--line-height); }
+.props-tabs button .mdi { flex: none; font-size: var(--size-icon); line-height: var(--size-icon); }
+.props-tabs button > span:not(.mdi) { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.props-tabs button.active { height: var(--size-props-tabs-h); background: var(--color-surface-raised); border-color: var(--color-border-tab); color: var(--color-text-tab); padding-top: 4px; }
+.props-tabs button.active .mdi { color: var(--color-icon-active); }
+.props-tabs button:disabled { color: var(--color-text-disabled); cursor: default; }
+.props-body { flex: 1; overflow: auto; background: var(--color-surface-raised); padding: 10px 12px 20px; }
+.props-empty { height: 100%; min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; color: var(--color-text-muted); font-style: italic; font-size: var(--font-size-tab); }
+.details-head h2 { margin: 0 0 2px; font-size: var(--font-size-m); font-weight: var(--font-weight-semibold); word-break: break-word; }
+.details-head .muted { color: var(--color-text-muted); }
+.details-section h3 { margin: 14px 0 4px; padding-bottom: 3px; border-bottom: 1px solid var(--color-line); font-size: var(--font-size); font-weight: var(--font-weight-semibold); }
+.props-actions { display: flex; flex-wrap: wrap; gap: var(--size-props-actions-gap); margin: var(--size-props-actions-gap) 0 0; }
+.props-actions .btn { white-space: nowrap; }
+.details-list { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; }
+.details-list dt { color: var(--color-text-muted); }
+.details-list dd { margin: 0; word-break: break-word; }
+.details-head h2, .details-head .muted, .details-section h3, .details-list dt, .details-list dd, .enum-list li { white-space: pre-wrap; }
+.details-warning { display: flex; align-items: flex-start; gap: 4px; color: var(--color-warning-border); }
+.details-warning-text { white-space: pre-line; }
+.details-warning.is-error { color: var(--color-error-border); }
+.enum-list { list-style: none; margin: 0; padding: 0; }
+.enum-list li { padding: 1px 4px; }
+.enum-list li.current { background: var(--color-selection); }
+.enum-list.is-pickable li { cursor: pointer; }
+.enum-list.is-pickable li:hover:not(.current) { background: var(--color-surface-hover); }
+.enum-list.is-pickable li:focus-visible { outline: 1px solid var(--color-accent); outline-offset: -1px; }
+.enum-list code { display: inline-block; min-width: 22px; color: var(--color-text-muted); font-family: var(--font-family-mono); }
+.project-adv-attach-head { display: flex; align-items: center; gap: 8px; }
+.project-adv-attach-icon { flex: none; width: var(--size-attach-icon); height: var(--size-attach-icon); font-size: var(--size-attach-icon); line-height: var(--size-attach-icon); object-fit: contain; color: var(--color-text-muted); }
+.project-adv-attach-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.project-adv-attach-list .mono { font-family: var(--font-family-mono); word-break: break-all; }
+.project-adv-attach-apps > summary { cursor: pointer; }
+.project-adv-attach-device { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--color-accent); font: inherit; cursor: pointer; text-align: left; }
+.project-adv-attach-device:hover { text-decoration: underline; }
+.project-adv-attach-device .mdi { font-size: var(--size-icon); line-height: var(--size-icon); }

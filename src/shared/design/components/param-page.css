@@ -1,0 +1,33 @@
+.page { padding: var(--size-page-pad-y) var(--size-page-pad-x) 40px; width: max-content; min-width: calc(var(--size-page-w) + 2 * var(--size-page-pad-x)); }
+.page-body { width: var(--size-page-w); }
+.ui-icon { display: inline-block; width: var(--size-icon); height: var(--size-icon); font-size: var(--size-icon); line-height: var(--size-icon); flex: none; object-fit: contain; vertical-align: middle; }
+
+.param {
+  display: grid; grid-template-columns: var(--size-label-w) minmax(0, 1fr); align-items: start;
+  min-height: var(--size-row-h); padding-top: var(--size-row-pad); padding-right: calc(var(--size-page-w) - var(--size-page-inner-w));
+}
+.ui-readonly { display: block; white-space: pre-wrap; line-height: var(--line-height); }
+.param-label, .param-value { min-height: var(--size-ctrl-h); display: flex; align-items: center; min-width: 0; }
+.param--text .param-label, .param--text .param-value { min-height: var(--size-text-h); }
+.param-label { gap: 6px; padding-right: 8px; padding-left: calc(var(--indent, 0) * var(--size-indent)); }
+.param-text { white-space: pre-wrap; }
+.param-value { gap: var(--space-param-suffix); }
+.param--time:not(.param--cell, .is-readonly) { min-height: var(--size-time-row-h); }
+.param--time:not(.param--cell, .is-readonly) :is(.param-label, .param-value) { min-height: var(--size-time-h); }
+.param-suffix { white-space: pre; }
+.param-warning { color: var(--color-warning-border); cursor: help; }
+.param-invalid { color: var(--color-error-border); cursor: help; }
+.is-readonly .param-text { color: var(--color-text-muted); }
+.param-text, .param-suffix, .ui-readonly { color: var(--color-text-param); }
+.param:not(.param--cell):has(> .param-value > .ui-radio-group) { padding-bottom: var(--space-radio-row-bottom); }
+.param:not(.param--cell):has(> .param-value > .ui-radio-group) > :is(.param-label, .param-value) { min-height: var(--size-radio-item-h); }
+.param:not(.param--cell):has(> .param-value > .ui-radio-group) > .param-label { align-self: stretch; }
+
+.param--picture { padding-top: 0; }
+.param--picture:not(.param--cell) .param-value { grid-column: 2; }
+.param--picture.param--cell { display: flex; }
+.param--picture.param--cell .param-value { width: 100%; }
+.param--picture .param-label { display: none; }
+.picture { display: block; max-width: 100%; height: auto; }
+.picture--right { margin-left: auto; }
+.picture--center { margin: 0 auto; }

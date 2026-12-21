@@ -1,0 +1,4 @@
+@font-face { font-family: "Selawik"; font-weight: 300; font-style: normal; font-display: swap; unicode-range: U+0000-2025, U+2027-10FFFF; src: url("../../assets/vendor/selawik/selawkl.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-2025, U+2027-10FFFF; src: url("../../assets/vendor/selawik/selawk.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-2025, U+2027-10FFFF; src: url("../../assets/vendor/selawik/selawksb.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-2025, U+2027-10FFFF; src: url("../../assets/vendor/selawik/selawkb.woff2") format("woff2"); }

@@ -1,0 +1,21 @@
+.msg-text { white-space: pre-wrap; line-height: var(--line-height); padding-top: 2px; overflow-wrap: anywhere; }
+.msg-btn { box-sizing: border-box; min-width: 60px; height: var(--size-text-h); padding: 0 11px; border: 1px solid var(--color-border); background: var(--color-ctrl-bg); color: var(--color-text); font: inherit; cursor: pointer; }
+.msg-btn:hover:not(:disabled) { border-color: var(--color-dialog-btn-hover-border); background: var(--color-dialog-btn-hover-bg); color: var(--color-dialog-btn-hover-text); }
+.msg-btn.is-primary { border-color: var(--color-accent); }
+.msg-btn.is-danger { border-color: var(--color-error-border); color: var(--color-error-border); }
+.msg-btn.is-cancel { min-width: 78px; }
+.msg-btn:disabled { color: var(--color-text-disabled); cursor: default; }
+.msg-btn.is-busy, .msg-btn.is-busy:disabled { position: relative; color: transparent; cursor: progress; }
+.msg-btn-spin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--color-accent); font-size: var(--size-icon); }
+.msg-btn:focus-visible { outline: none; border-color: var(--color-button-focus-border); background: var(--color-button-focus-bg); box-shadow: 0 0 2px var(--color-button-focus-border), inset 0 0 2px var(--color-button-focus-border); }
+.msg-text .msg-para { margin: 12px 0 0; white-space: pre-wrap; }
+.msg-text .msg-list { margin: 2px 0 0; padding-left: 20px; white-space: normal; }
+.msg-text .msg-list li { white-space: pre-wrap; }
+.msg-text .msg-more { list-style: none; margin-left: -20px; color: var(--color-text-muted); }
+
+.project-delete .msg-btn.is-danger:disabled { border-color: var(--color-border); }
+.project-delete .msg-btn.is-danger:hover:not(:disabled) { border-color: var(--color-error-border); background: var(--color-dialog-danger-bg); color: var(--color-error-border); }
+.project-delete .dlg-status .msg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+.project-delete .project-check-row { margin-top: 16px; height: auto; min-height: var(--size-check); }
+.project-delete .dlg-foot { flex-wrap: wrap; row-gap: 5px; }
+.project-delete .dlg-status { flex: 1 1 auto; }

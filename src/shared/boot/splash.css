@@ -1,0 +1,26 @@
+#ld-splash { --ld-green: #449841; --ld-err: #ffd2cc; --ld-font: "Segoe UI", Selawik, "Segoe UI Symbol", Tahoma, Arial, sans-serif; --ld-size: 12px;
+  position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--ld-green); color: #fff; font-family: var(--ld-font); font-size: var(--ld-size);
+  will-change: opacity; }
+dialog.ld-top { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; }
+dialog.ld-top::backdrop { background: transparent; }
+#ld-splash .ld-logo { width: 84px; height: 84px; background: #fff; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+#ld-splash .ld-logo img { width: 64px; height: 64px; }
+#ld-splash .ld-name { font-size: 22px; margin-bottom: 26px; }
+#ld-splash .ld-bar { width: 320px; max-width: 80vw; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+#ld-splash .ld-fill { height: 100%; width: 0; background: #fff; border-radius: 3px; transition: width .35s ease; }
+#ld-splash .ld-step { margin-top: 10px; color: rgba(255,255,255,.88); min-height: 16px; text-align: center; }
+#ld-splash .ld-pct { font-variant-numeric: tabular-nums; }
+#ld-splash .ld-err { display: none; margin-top: 14px; text-align: center; max-width: 80vw; }
+#ld-splash .ld-err svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; fill: currentColor; }
+#ld-splash .ld-detail { margin-top: 4px; opacity: .8; }
+#ld-splash .ld-err button { display: inline-flex; align-items: center; margin-top: 10px; font: inherit; font-weight: 600; padding: 5px 16px; border: 0; border-radius: 4px; background: #fff; color: #3a8337; cursor: pointer; }
+#ld-splash .ld-err button svg { width: 14px; height: 14px; margin: 0 5px 0 0; vertical-align: 0; flex: none; fill: currentColor; }
+#ld-splash .ld-err button:hover { background: #e8f3e7; color: #2e6a2c; }
+#ld-splash .ld-err button:active { background: #d4e8d2; color: #2e6a2c; }
+#ld-splash .ld-err button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#ld-splash.is-error .ld-err { display: block; }
+#ld-splash.is-error .ld-step { display: none; }
+#ld-splash.is-error .ld-fill { background: var(--ld-err); }
+#ld-splash.fade-out { opacity: 0; transition: opacity .15s ease; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #ld-splash .ld-fill, #ld-splash.fade-out { transition: none; } }

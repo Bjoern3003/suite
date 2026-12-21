@@ -1,0 +1,10 @@
+.licenses-dialog { height: min(720px, calc(100vh - 32px)); }
+.licenses-dialog .dlg-body { margin-top: 16px; padding-top: 0; overflow-x: hidden; user-select: text; }
+.licenses-dialog .dlg-body:focus-visible { outline: 1px solid var(--color-accent); outline-offset: -1px; }
+.licenses-dialog .licenses-state { margin: 0; color: var(--color-text-muted); }
+.licenses-dialog .licenses-error { display: flex; align-items: flex-start; gap: 6px; color: var(--color-warning-border); }
+.licenses-dialog .licenses-error .mdi { flex: none; font-size: 16px; line-height: 18px; }
+.licenses-dialog .licenses-body { overflow-wrap: anywhere; }
+.licenses-dialog .licenses-body > :first-child { margin-top: 0; }
+.licenses-dialog .licenses-body pre { white-space: pre-wrap; overflow: visible; font-family: inherit; }
+.licenses-dialog .licenses-body pre code { padding: 0; background: none; font-family: inherit; }
