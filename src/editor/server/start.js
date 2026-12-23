@@ -95,6 +95,7 @@ export function runApp(app, { dev = false, ui, log = console.log } = {}) {
     try { flushDeferred(); } catch (e) { log(`Zusammenschreiben beim Beenden fehlgeschlagen (${e?.message ?? e}) – das Protokoll bleibt, der nächste Start spielt es nach.`); }
     uiWatch?.close();
     backup.stop();
+    await app.locals.mcp?.close();
     app.locals.events?.closeAll();
     app.locals.monitor?.stop();
     await catalog.stopRebuild();

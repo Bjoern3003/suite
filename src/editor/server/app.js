@@ -102,6 +102,7 @@ import { createSupersede, deviceKey, sendSuperseded } from './routes/state-super
 import { createViewStore, VIEW_PREFIX } from '../../shared/server/view-store.js';
 import { aboutVersion } from '../../shared/server/dev-version.js';
 import { createMakerIconStore } from './store/maker-icons.js';
+import { createMcpEndpoint, MCP_PATH } from './mcp/server.js';
 
 export { NO_CACHE, CONTENT_HEADERS } from './routes/kit.js';
 export { LOCK_FREE, EDIT_FREE, isEditFree } from './routes/projects-guard.js';
@@ -239,7 +240,7 @@ export function createServer({ dataDir, ui = { kind: 'none' }, discovery = creat
   } else if (ui.kind !== 'none') throw new Error(`Unbekannte Oberflächenquelle: ${ui.kind}`);
 
   const scrubRoots = [dataDir];
-  app.use('/api', (req, res, next) => {
+  app.use(['/api', MCP_PATH], (req, res, next) => {
     const { t, tn, lang } = createI18n(uiLangOfHeaders((h) => req.get(h)));
     req.uiLang = lang;
     const tScrubbed = (text, params) => t(text, scrubParams(params, scrubRoots));
@@ -249,12 +250,12 @@ export function createServer({ dataDir, ui = { kind: 'none' }, discovery = creat
     req.tn = tn;
     next();
   });
-  app.use('/api', createApiGuard({ allowedHosts, ...(behindGateway && publicPort !== null ? { ownPort: publicPort } : {}) }));
+  app.use(['/api', MCP_PATH], createApiGuard({ allowedHosts, ...(behindGateway && publicPort !== null ? { ownPort: publicPort } : {}) }));
   if (behindGateway) app.set('trust proxy', GATEWAY_TRUST_PROXY);
   else if (password && !localOnly && trustProxy) app.set('trust proxy', trustProxy);
   const auth = createAuthGuard({ password, now: authNow, throttle, ...(behindGateway && { gatewaySecret, passwordByGateway }) });
   app.locals.auth = auth;
-  app.use('/api', auth.middleware);
+  app.use(['/api', MCP_PATH], auth.middleware);
 
   app.get('/api/catalog', (req, res) => res.json(catalog.listProducts()));
 
@@ -705,6 +706,9 @@ export function createServer({ dataDir, ui = { kind: 'none' }, discovery = creat
   app.locals.catalog = catalog;
   app.locals.stateStore = stateStore;
   app.locals.projects = projects;
+  const mcp = createMcpEndpoint({ app, about, deviceBusy: (prj, dev) => programBusy(prj, [dev]) });
+  app.locals.mcp = mcp;
+  app.all(MCP_PATH, express.json({ limit: '4mb', type: 'application/json' }), mcp.handle);
   app.locals.settings = settings;
   let lastIdleMinutes = null;
   app.locals.idleLockSweep = () => {

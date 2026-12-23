@@ -193,6 +193,28 @@ Shorter on the command line: `npm start -- --password <password>` sets the passw
 
 The address is then `http://<address-of-your-computer>:6569/`.
 
+### MCP
+
+The Editor provides a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server over Streamable HTTP at `http://127.0.0.1:6569/editor/mcp`. Replace the loopback address with the Suite address when the client runs on another computer. The endpoint uses the same password as the Suite; send it as an `Authorization: Bearer <password>` header. In local development mode without a password, no header is needed.
+
+For an MCP client with native HTTP support, the configuration looks like this:
+
+```json
+{
+  "mcpServers": {
+    "openknx-suite": {
+      "type": "http",
+      "url": "http://127.0.0.1:6569/editor/mcp",
+      "headers": {
+        "Authorization": "Bearer <password>"
+      }
+    }
+  }
+}
+```
+
+The tools cover Suite status, projects, devices, communication objects and their group-address links, group addresses, topology, buildings, and the local product catalog. Project metadata, devices, group addresses, and links can also be edited. These writes use the Editor's validation, edit locks, and project history. They change offline project data only; the MCP server does not program devices or send telegrams on the KNX bus.
+
 OpenKNX Virtual has two start parameters that apply to this start only and never change the saved settings (Virtual itself is switched off after every start; the connection to the real bus takes effect as soon as you switch it on): `npm start -- --routing` (or `--no-routing`) connects Virtual to the real KNX bus (KNXnet/IP routing, like `OPENKNX_VIRTUAL_ROUTING=1` or `0`), `npm start -- --interface 192.168.1.10` chooses the network card by its IP address (like `OPENKNX_VIRTUAL_INTERFACE`; `127.0.0.1` means this computer only). The option wins over the variable, both win over the setting in Virtual. If no card has this address, Virtual runs on `127.0.0.1` only and says so; it never silently takes another card.
 
 ## Where is my data?

@@ -193,6 +193,28 @@ Kürzer geht es auf der Kommandozeile: `npm start -- --password <passwort>` setz
 
 Die Adresse ist dann `http://<adresse-deines-rechners>:6569/`.
 
+### MCP
+
+Der Editor stellt einen [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)-Server über Streamable HTTP unter `http://127.0.0.1:6569/editor/mcp` bereit. Läuft der Client auf einem anderen Rechner, ersetzt du die Loopback-Adresse durch die Adresse der Suite. Der Endpunkt verwendet dasselbe Passwort wie die Suite; sende es als Kopfzeile `Authorization: Bearer <passwort>`. Im lokalen Entwicklungsmodus ohne Passwort entfällt die Kopfzeile.
+
+Für einen MCP-Client mit direkter HTTP-Unterstützung sieht die Konfiguration so aus:
+
+```json
+{
+  "mcpServers": {
+    "openknx-suite": {
+      "type": "http",
+      "url": "http://127.0.0.1:6569/editor/mcp",
+      "headers": {
+        "Authorization": "Bearer <passwort>"
+      }
+    }
+  }
+}
+```
+
+Die Werkzeuge umfassen Suite-Status, Projekte, Geräte, Kommunikationsobjekte und ihre Gruppenadressverknüpfungen, Gruppenadressen, Topologie, Gebäude und den lokalen Produktkatalog. Projektmetadaten, Geräte, Gruppenadressen und Verknüpfungen lassen sich auch bearbeiten. Diese Schreibzugriffe verwenden Validierung, Bearbeitungssperren und Projekt-Historie des Editors. Sie ändern ausschließlich Offline-Projektdaten; der MCP-Server programmiert keine Geräte und sendet keine Telegramme auf den KNX-Bus.
+
 Für OpenKNX Virtual gibt es zwei Startparameter, die nur für diesen Start gelten und die gespeicherten Einstellungen nie ändern (Virtual selbst ist nach jedem Start ausgeschaltet; die Verbindung zum echten Bus wirkt, sobald du es einschaltest): `npm start -- --routing` (oder `--no-routing`) verbindet Virtual mit dem echten KNX-Bus (KNXnet/IP-Routing, wie `OPENKNX_VIRTUAL_ROUTING=1` bzw. `0`), `npm start -- --interface 192.168.1.10` wählt die Netzwerkkarte über ihre IP-Adresse (wie `OPENKNX_VIRTUAL_INTERFACE`; `127.0.0.1` heißt: nur dieser Rechner). Die Option geht vor der Variable, beides vor der Einstellung in Virtual. Gibt es keine Karte mit dieser Adresse, läuft Virtual nur auf `127.0.0.1` und meldet das; es nimmt nie still eine andere Karte.
 
 ## Wo liegen meine Daten?

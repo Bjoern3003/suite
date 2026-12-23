@@ -39,6 +39,7 @@ export function createEditorHandler({ dataDir, ui = { kind: 'none' }, gatewaySec
 }
 
 async function closeUnstarted(app) {
+  await app.locals.mcp?.close();
   app.locals.events?.closeAll();
   await app.locals.projects?.closePrepare?.();
   await app.locals.probePool?.close();
